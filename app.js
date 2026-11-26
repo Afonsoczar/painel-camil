@@ -2577,8 +2577,9 @@ function vRaio(v){
    +'<div class="ra-wrap"><div id="raMapa" class="ra-mapa"></div><div class="ra-lst"><div class="ra-res"><b id="raTit">—</b><span id="raTit2"></span></div><div class="csub" id="raSub"></div><div id="raLista"></div></div></div>'
    +'<div class="note" style="margin-top:10px">'+fN(BASE.cli.filter(c=>geoDe(c)).length)+' clientes com localização (cadastro dos distribuidores + as que você salvou na Visita). Toque no cliente para abrir a ficha da Visita.'+(ifr?' <b>Dentro do link do Claude o GPS não funciona</b>: use um cliente como centro, ou abra o arquivo do painel no Chrome do Android.':'')+'</div>';
   RA.map=null;RA.lyr=null;
-  onSeg('raR',x=>{RA.raio=+x;lsSet('raRaio',RA.raio);raDesenha();});
-  onSeg('raRota',x=>{RA.rota=x;lsSet('raRota',x);raDesenha();});
+  const marca=(id,x)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(x)));
+  onSeg('raR',x=>{RA.raio=+x;lsSet('raRaio',RA.raio);marca('raR',x);raDesenha();});
+  onSeg('raRota',x=>{RA.rota=x;lsSet('raRota',x);marca('raRota',x);raDesenha();});
   document.getElementById('raAtu').onclick=()=>{RA.cq='';RA.ck=null;const q=document.getElementById('raQ');if(q)q.value='';raPega();};
   document.getElementById('raSeg').onchange=e=>raSegue(e.target.checked);
   const qi=document.getElementById('raQ'),sg=document.getElementById('raSug');

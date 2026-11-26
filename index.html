@@ -1162,6 +1162,18 @@ html.dark .chz-ov{background:rgba(0,0,0,.6)}
 .leaflet-tooltip.ra-num{background:none;border:0;box-shadow:none;color:#fff;font-weight:700;font-size:10px;padding:0}.leaflet-tooltip.ra-num:before{display:none}
 html.dark .ra-d{background:#2a3a5c}
 @media (max-width:900px){.ra-wrap{grid-template-columns:1fr}.ra-mapa{position:relative;top:0;height:42vh;min-height:260px}}
+/* menu lateral rola quando não cabe na altura da tela */
+.side .nav{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+@media (max-height:860px){.side .nav{gap:1px}}
+/* telas baixas: menu mais compacto para caber todas as abas; barra de rolagem visível quando ainda não couber */
+@media (min-width:761px){
+ .side .nav::-webkit-scrollbar{width:8px}.side .nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:8px}.side .nav::-webkit-scrollbar-track{background:rgba(255,255,255,.06)}
+ .side .nav{scrollbar-width:auto;scrollbar-color:rgba(255,255,255,.4) rgba(255,255,255,.06)}}
+@media (min-width:761px) and (max-height:1000px){.side .nav button{padding:7px 12px}.side .nav{padding-top:8px;padding-bottom:8px}}
+@media (min-width:761px) and (max-height:820px){.side .nav button{padding:5px 12px;font-size:13px}.side .brand{padding-top:10px;padding-bottom:8px}.side .brand .la{transform:scale(.78);transform-origin:center top;margin-bottom:-24px}}
+/* menu lateral mais compacto (todas as abas na tela) */
+@media (min-width:761px){.side .nav{gap:2px}.side .nav button{padding:6px 12px;font-size:12.5px;gap:10px}.side .nav button svg{width:16px;height:16px}}
+@media (min-width:761px) and (max-height:760px){.side .nav button{padding:4px 12px;font-size:12px}}
 
 #gate{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(1200px 600px at 20% 0%,#0b3d91 0%,#012060 45%,#011030 100%);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #gate.off{display:none}
@@ -1184,7 +1196,7 @@ html.dark .ra-d{background:#2a3a5c}
  <div id="gBody"><div class="g-spin"></div></div>
 </div></div>
 <script>
-const SUPA_URL='https://kflpwnelxiskqspyuicv.supabase.co',SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmbHB3bmVseGlza3FzcHl1aWN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTk5NjIsImV4cCI6MjExMTI5NTk2Mn0.tIi9GXSjJwwZ-nTm0JVmLQbG_6VJmL7tWNAmZMOdk98',APP_V='4e08c1c91b';
+const SUPA_URL='https://kflpwnelxiskqspyuicv.supabase.co',SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmbHB3bmVseGlza3FzcHl1aWN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTk5NjIsImV4cCI6MjExMTI5NTk2Mn0.tIi9GXSjJwwZ-nTm0JVmLQbG_6VJmL7tWNAmZMOdk98',APP_V='c0a32be395';
 window.SITE=true;
 {
 const $=id=>document.getElementById(id);
