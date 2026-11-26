@@ -1219,19 +1219,23 @@ function telaPrimeiraCarga(){$('gBody').innerHTML='<p class="g-sub" style="margi
   $('gUp').onclick=async()=>{const f=$('gArq').files[0];if(!f){$('gMsg').className='g-msg err';$('gMsg').textContent='Escolha o arquivo dados.json.gz.';return;}
     $('gUp').disabled=true;$('gMsg').className='g-msg';$('gMsg').textContent='Conferindo o arquivo…';
     try{await gunzip(f);const {error}=await window.SITE_SB.storage.from('painel').upload('dados.json.gz',f,{upsert:true,contentType:'application/gzip',cacheControl:'0'});if(error)throw error;carregar();}
-    catch(err){$('gUp').disabled=false;$('gMsg').className='g-msg err';$('gMsg').textContent='Não consegui enviar: '+(err.message||err);}};}
+    catch(err){$('gUp').disabled=false;$('gMsg').className='g-msg err';$('gMsg').textContent='Não consegui enviar: '+errTxt(err);}};}
 async function sair(){try{await window.SITE_SB.auth.signOut();}catch(e){}location.reload();}
 
+const errTxt=e=>{if(!e)return 'erro desconhecido';const st=e.statusCode||e.status||(e.originalError&&e.originalError.status)||'';let m=e.message||e.error||'';if(!m||m==='{}'){try{m=JSON.stringify(e);}catch(x){m=String(e);}}return (st?'['+st+'] ':'')+m;};
+async function existeArquivo(){const {data,error}=await window.SITE_SB.storage.from('painel').list('',{limit:100,search:'dados'});if(error)throw error;return (data||[]).some(f=>f.name==='dados.json.gz');}
 async function carregar(){telaCarregando('Baixando os dados…');let blob=null,offline=false;
   try{const {data,error}=await window.SITE_SB.storage.from('painel').download('dados.json.gz');
-    if(error){const st=error.statusCode||error.status||(error.originalError&&error.originalError.status);
-      if(/not.?found|404|Object not found/i.test(String(error.message)+' '+st)){const c=await cacheLe();if(!c){telaPrimeiraCarga();return;}blob=c;}
+    if(error){let ex=null;try{ex=await existeArquivo();}catch(e2){}
+      if(ex===false){const c=await cacheLe();if(!c){telaPrimeiraCarga();return;}blob=c;}
       else throw error;}
     else blob=data;}
-  catch(e){blob=await cacheLe();offline=true;if(!blob){telaLogin('Não consegui baixar os dados: '+(e.message||e));return;}}
-  let d;try{d=await gunzip(blob);}catch(e){telaLogin('O arquivo de dados está corrompido. Publique de novo pela aba Atualizações.');return;}
+  catch(e){blob=await cacheLe();offline=true;if(!blob){telaErro('Não consegui baixar os dados: '+errTxt(e));return;}}
+  let d;try{d=await gunzip(blob);}catch(e){telaErro('O arquivo de dados está corrompido. Envie de novo.');return;}
   if(!offline)try{await window.siteCacheSalva(blob);}catch(e){}
   iniciar(d,offline);}
+function telaErro(m){$('gBody').innerHTML='<div class="g-msg err">'+esc(m)+'</div><button class="g-btn" id="gTry">Tentar de novo</button><button class="g-btn sec" id="gEnv">Enviar arquivo de dados</button><button class="g-btn sec" id="gOut">Sair</button>';
+  $('gTry').onclick=carregar;$('gEnv').onclick=telaPrimeiraCarga;$('gOut').onclick=sair;}
 function iniciar(d,offline){
   const P='camilv2_';
   /* versão publicada nova → descarta importações antigas deste aparelho */
