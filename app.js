@@ -845,6 +845,7 @@ function dlAviso(t){const d=document.createElement('div');d.textContent=t;d.styl
    ===================================================================== */
 const PFX='camilv2_';
 function lsGet(k){try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):null;}catch(e){return null;}}
+const CZAR_SVG='<svg class="czi" viewBox="-60 -60 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="czg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FD3FF"/><stop offset=".55" stop-color="#1AA3F0"/><stop offset="1" stop-color="#0A5FD8"/></linearGradient></defs><path d="M39.4 -30.8 A50 50 0 1 0 39.4 30.8 L36.7 26.8 A40 40 0 1 1 36.7 -26.8 Z" fill="url(#czg)"/><path d="M-19 21 L-26 -11 L-11 1 L0 -21 L11 1 L26 -11 L19 21 Z" fill="none" stroke-width="4.6" stroke-linejoin="round" class="czc"/><g fill="#23C4F5"><circle cx="-27" cy="-13" r="5"/><circle cx="0" cy="-24" r="5"/><circle cx="27" cy="-13" r="5"/><rect x="-11" y="11" width="5.5" height="6" rx=".8"/><rect x="-2.75" y="6" width="5.5" height="11" rx=".8"/><rect x="5.5" y="0" width="5.5" height="17" rx=".8"/></g></svg>';
 function lsSet(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v));return true;}catch(e){console.warn('localStorage',k,e);return false;}}
 function lsDel(k){try{localStorage.removeItem(PFX+k);}catch(e){}}
 
@@ -1137,12 +1138,12 @@ const TABS=[
  {id:'geral',nome:'Visão geral',ic:'home',sub:'Sell-in, sell-out e cobertura das duas rotas'},
  {id:'sellout',nome:'Sell-out',ic:'so',sub:'Resumo do Mtrix · faturamento e cobertura por categoria e família'},
  {id:'clientes',nome:'Clientes',ic:'cli',sub:'Quem caiu, quem parou, quem voltou e quem não compra a categoria'},
- {id:'sellin',nome:'Sell-in',ic:'si',sub:'Faturado e carteira da Camil para os distribuidores'},
- {id:'visita',nome:'Visita',ic:'pin',sub:'Ficha do cliente para usar no PDV: o que comprou, o que parou e o que oferecer'},
- {id:'estoque',nome:'Estoque',ic:'est',sub:'Cobertura em dias, ruptura e sugestão de pedido por SKU'},
  {id:'grandes',nome:'Grandes contas',ic:'gc',sub:'Top contas dos distribuidores: sell-out, positivação e mix por grupo e por loja'},
- {id:'raio',nome:'Clientes no raio',ic:'raio',sub:'Clientes perto de você (GPS) ou de um cliente, num raio de 100 m a 1 km, com rota no Maps/Waze'},
+ {id:'visita',nome:'Visita',ic:'pin',sub:'Ficha do cliente para usar no PDV: o que comprou, o que parou e o que oferecer'},
+ {id:'raio',nome:'Clientes no raio',ic:'raio',sub:'Clientes perto de você (GPS) ou de um cliente, num raio de 100 m a 5 km, com rota no Maps/Waze'},
  {id:'preco',nome:'Pesquisa de preço',ic:'tag',sub:'Preço médio que o distribuidor pagou à Camil e composição até a gôndola (markup)'},
+ {id:'sellin',nome:'Sell-in',ic:'si',sub:'Faturado e carteira da Camil para os distribuidores'},
+ {id:'estoque',nome:'Estoque',ic:'est',sub:'Cobertura em dias, ruptura e sugestão de pedido por SKU'},
  {id:'mix',nome:'Mix Foco',ic:'star',sub:'Viva a Magia · Mix Foco de novembro: meta, faturado, carteira e simulação'},
  {id:'ia',nome:'Pergunte',ic:'ia',sub:'Perguntas rápidas sobre estoque, clientes, sell-out e sell-in'},
  {id:'pedido',nome:'Pedido',ic:'ped',sub:'Portfólio e simulador de pedido com peso líquido e pallets'},
@@ -1161,6 +1162,7 @@ function shell(){
    +'<nav class="nav" id="nav">'+TABS.map(t=>'<button data-t="'+t.id+'">'+ICON[t.ic]+'<span>'+t.nome+'</span></button>').join('')+'</nav>'
    +'<div class="foot" id="sideFoot"></div></aside>'
    +'<main class="main"><header class="top"><div><h1 id="ttl"></h1><div class="tsub" id="tsub"></div></div><div class="sp"></div>'
+   +'<div class="czar" title="CZAR360 · Domine os dados. Conquiste o mercado.">'+CZAR_SVG+'<div class="czt"><span class="czw"><b>CZAR</b><i>360</i></span><small>Domine os dados. Conquiste o mercado.</small></div></div>'
    +'<button class="btn sm" id="btnCol" title="Minimizar ou abrir todos os blocos desta aba">Minimizar tudo</button>'+'<button class="btn icon-btn" id="btnHide" title="Ocultar/mostrar valores"></button><button class="btn icon-btn" id="btnTema" title="Modo claro/escuro"></button><div class="me" id="meFace" title="Afonso Cezar · Executivo de Vendas"><i class="me-b"></i><i class="me-e"></i><i class="me-e2"></i></div>'
    +'</header>'
    +'<div class="content" id="view"></div></main><div id="tip"></div><div id="modal"></div>';
@@ -1201,7 +1203,7 @@ function go(t){ST.tab=t;lsSet('tab',t);render();window.scrollTo(0,0);}
 function sideFoot(){const c=MX.corte;const p=mxParcial();
   document.getElementById('sideFoot').innerHTML='Mtrix: <b>'+(MX.fonte==='importado'?'importado em '+dBRc(MX.importadoEm):'dados de '+dBRc(BASE.importadoEm||MX.corte))+'</b><br>'
    +'Último mês: <b>'+mL(MX.meses[MX.meses.length-1])+'</b>'+(p?' (parcial)':'')+'<br>Afonso Cezar · Executivo de Vendas';}
-function render(){
+function render(){ritFoto();
   const t=TABS.find(x=>x.id===ST.tab)||TABS[0];ST.tab=t.id;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t.id));
   if(innerWidth<=760){const on=document.querySelector('#nav button.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});}
@@ -1244,14 +1246,22 @@ function gBars(labels,series,o){const _A=[labels,series,o||{}];o=o||{};series=se
   return leg+'<div class="chart">'+s+'</div>';}
 /* ---------- gráfico de linha com os valores escritos em cada ponto ---------- */
 /* ritmo: mês anterior até o mesmo dia (estimado, proporcional aos dias) */
-function ritmoAnt(parc,totPrev){if(!parc||!MX.corte||!(totPrev>0))return null;const d=+MX.corte.slice(8,10),pm=prevM(parc);
-  const dim=new Date(+pm.slice(0,4),+pm.slice(5,7),0).getDate();const dd=Math.min(d,dim);return {v:totPrev*dd/dim,d:dd,pm,lab:mL(pm)+' até dia '+dd+' (estim.)'};}
-function ritmoTxt(atual,R,parc){if(!R)return '';return '<div class="ritmo"><span><i class="rl"></i>'+hx(R.lab)+': <b>'+(HIDE?'•••':fRc(R.v))+'</b></span><span>'+mL(parc)+' até dia '+R.d+': <b>'+(HIDE?'•••':fRc(atual))+'</b></span>'+(()=>{const k=NOCMP;NOCMP=false;const b=badge(dPct(atual,R.v));NOCMP=k;return b+' <span class="csub" style="margin:0">no mesmo ponto do mês</span>';})()+'</div>';}
-function ritmoMini(atual,R){if(!R)return '';const k=NOCMP;NOCMP=false;const b=badge(dPct(atual,R.v));NOCMP=k;
-  return '<div class="ritmo sm"><span>'+mL(mxParcial()||R.pm).split('/')[0]+': <b>'+(HIDE?'•••':fRc(atual))+'</b> vs <i class="rl"></i>'+mL(R.pm).split('/')[0]+' até dia '+R.d+': <b>'+(HIDE?'•••':fRc(R.v))+'</b></span>'+b+'</div>';}
-function cmpTxt(atual,ant,m,mini){const pm=prevM(m);if(!(ant>0))return '';const k=NOCMP;NOCMP=false;const b=badge(dPct(atual,ant));NOCMP=k;
-  return mini?'<div class="ritmo sm"><span>'+mL(m).split('/')[0]+': <b>'+(HIDE?'•••':fRc(atual))+'</b> vs '+mL(pm).split('/')[0]+': <b>'+(HIDE?'•••':fRc(ant))+'</b></span>'+b+'</div>'
-   :'<div class="ritmo"><span>'+mL(m)+': <b>'+(HIDE?'•••':fRc(atual))+'</b></span><span>'+mL(pm)+' (mês fechado): <b>'+(HIDE?'•••':fRc(ant))+'</b></span>'+b+' <span class="csub" style="margin:0">vs mês anterior</span></div>';}
+/* fotos do mês parcial a cada importação: permitem comparar com o valor REAL do mês anterior no mesmo dia */
+let RIT_H=lsGet('ritHist')||{};
+function ritFoto(){try{const parc=mxParcial();if(!parc||!MX.corte||MX.corte.slice(0,7)!==parc)return;const d=+MX.corte.slice(8,10);
+  const o={};['al','se'].forEach(r=>{const a=aggOf(r,parc);if(!a)return;const lin={};(a.lin||[]).forEach(x=>{const k=catKey(x[0]);const t=lin[k]||(lin[k]=[0,0]);t[0]+=x[1];t[1]+=x[2]||0;});o[r]={tot:a.tot,npdv:a.npdv,lin};});
+  if(!Object.keys(o).length)return;const H=RIT_H[parc]||(RIT_H[parc]={});if(JSON.stringify(H[d])===JSON.stringify(o))return;H[d]=o;lsSet('ritHist',RIT_H);}catch(e){}}
+function ritReal(pm,d,fn){const H=RIT_H[pm];if(!H)return null;const ds=Object.keys(H).map(Number).filter(x=>x<=d&&x>=d-2).sort((a,b)=>b-a);if(!ds.length)return null;const v=fn(H[ds[0]]);return v==null?null:{v,d:ds[0]};}
+function ritmoAnt(parc,totPrev,fn){if(!parc||!MX.corte||!(totPrev>0))return null;const d=+MX.corte.slice(8,10),pm=prevM(parc);
+  const dim=new Date(+pm.slice(0,4),+pm.slice(5,7),0).getDate();const dd=Math.min(d,dim);
+  if(fn){const rr=ritReal(pm,dd,fn);if(rr)return {v:rr.v,d:rr.d,pm,real:1,lab:mL(pm)+' até dia '+rr.d};}
+  return {v:totPrev*dd/dim,d:dd,pm,lab:mL(pm)+' até dia '+dd+' (estim.)'};}
+function ritmoTxt(atual,R,parc,F){if(!R)return '';F=F||fRc;return '<div class="ritmo"><span><i class="rl"></i>'+hx(R.lab)+': <b>'+(HIDE?'•••':F(R.v))+'</b></span><span>'+mL(parc)+' até dia '+(+MX.corte.slice(8,10))+': <b>'+(HIDE?'•••':F(atual))+'</b></span>'+(()=>{const k=NOCMP;NOCMP=false;const b=badge(dPct(atual,R.v));NOCMP=k;return b+' <span class="csub" style="margin:0">no mesmo ponto do mês</span>';})()+'</div>';}
+function ritmoMini(atual,R,F){if(!R)return '';F=F||fRc;const k=NOCMP;NOCMP=false;const b=badge(dPct(atual,R.v));NOCMP=k;
+  return '<div class="ritmo sm"><span>'+mL(mxParcial()||R.pm).split('/')[0]+': <b>'+(HIDE?'•••':F(atual))+'</b> vs <i class="rl"></i>'+mL(R.pm).split('/')[0]+' até dia '+R.d+(R.real?'':' (estim.)')+': <b>'+(HIDE?'•••':F(R.v))+'</b></span>'+b+'</div>';}
+function cmpTxt(atual,ant,m,mini,F){F=F||fRc;const pm=prevM(m);if(!(ant>0))return '';const k=NOCMP;NOCMP=false;const b=badge(dPct(atual,ant));NOCMP=k;
+  return mini?'<div class="ritmo sm"><span>'+mL(m).split('/')[0]+': <b>'+(HIDE?'•••':F(atual))+'</b> vs '+mL(pm).split('/')[0]+': <b>'+(HIDE?'•••':F(ant))+'</b></span>'+b+'</div>'
+   :'<div class="ritmo"><span>'+mL(m)+': <b>'+(HIDE?'•••':F(atual))+'</b></span><span>'+mL(pm)+' (mês fechado): <b>'+(HIDE?'•••':F(ant))+'</b></span>'+b+' <span class="csub" style="margin:0">vs mês anterior</span></div>';}
 function gLine(labels,series,o){const _A=[labels,series,o||{}];series=series.map(x=>Object.assign({},x,{cor:tc(x.cor)}));o=o||{};if(innerWidth<=760)labels=labels.map(l=>String(l).replace(/\/\d\d$/,''));const id=CH.length;CH.push({labels,series,fmt:o.fmt||fR,tl:o.tl||labels,ref:o.ref,re:(w,h)=>gLine(_A[0],_A[1],Object.assign({},_A[2],{w,h,big:1}))});
   const W=innerWidth<=760&&!o.big?Math.min(o.w||560,Math.max(320,innerWidth-36)):(o.w||560),H=o.h||220,ml=o.ml||10,mr=o.mr||10,mt=22,mb=24,iw=W-ml-mr,ih=H-mt-mb,n=labels.length;
   const all=series.flatMap(s=>s.vals.filter(v=>v!=null));const max=Math.max(1,...all),min0=0;
@@ -1324,10 +1334,13 @@ function vGeral(v){
   h+='<div class="grid g32">'
    +'<div class="card"><h3>Sell-out × Sell-in por mês</h3><div class="csub">R$ · sell-out = Mtrix (distribuidor → PDV) · sell-in = faturado Camil → distribuidor'+(parc?' · '+mL(parc)+' parcial (barra clara)':'')+'</div>'
    +(()=>{if(m!==parc){const si_=mm.indexOf(m);return gBars(mm.map(mL),[{nome:'Sell-out',cor:'#012060',vals:so,op},{nome:'Sell-in faturado',cor:'#21B5EA',vals:si}],{tl:mm.map(mF),sel:si_})+cmpTxt(aggRotas(rotas,m).tot,aggRotas(rotas,pm).tot,m);}
-      const pi=mm.indexOf(parc);const R=pi>=0?ritmoAnt(parc,aggRotas(rotas,prevM(parc)).tot):null;
+      const pi=mm.indexOf(parc);const R=pi>=0?ritmoAnt(parc,aggRotas(rotas,prevM(parc)).tot,H=>rotas.every(r=>H[r])?rotas.reduce((t,r)=>t+H[r].tot,0):null):null;
       return gBars(mm.map(mL),[{nome:'Sell-out',cor:'#012060',vals:so,op},{nome:'Sell-in faturado',cor:'#21B5EA',vals:si}],{tl:mm.map(mF),ref:R?{i:pi,s:0,v:R.v,lab:R.lab}:null})+ritmoTxt(pi>=0?so[pi]:0,R,parc);})()+'</div>'
    +'<div class="card"><h3>Cobertura por mês</h3><div class="csub">PDVs com compra no mês</div>'
-   +gBars(mm.map(mL),[{nome:'PDVs positivados',cor:'#0069B4',vals:cob,op}],{fmt:fN,ax:v=>fN(v),lab:fN,ml:44,w:440,h:250,tl:mm.map(mF)})+'</div></div>';
+   +(()=>{const oB={fmt:fN,ax:v=>fN(v),lab:fN,ml:44,w:440,h:250,tl:mm.map(mF)};
+      if(m!==parc)return gBars(mm.map(mL),[{nome:'PDVs positivados',cor:'#0069B4',vals:cob,op}],Object.assign(oB,{sel:mm.indexOf(m)}))+cmpTxt(aggRotas(rotas,m).npdv,aggRotas(rotas,pm).npdv,m,0,fN);
+      const pi=mm.indexOf(parc);const R=pi>=0?ritmoAnt(parc,aggRotas(rotas,prevM(parc)).npdv,H=>rotas.every(r=>H[r])?rotas.reduce((t,r)=>t+H[r].npdv,0):null):null;
+      return gBars(mm.map(mL),[{nome:'PDVs positivados',cor:'#0069B4',vals:cob,op}],Object.assign(oB,{ref:R?{i:pi,s:0,v:R.v,lab:R.lab}:null}))+ritmoTxt(pi>=0?cob[pi]:0,R,parc,fN);})()+'</div></div>';
   v.innerHTML=h;
   onSeg('gRota',x=>{ST.rota=x;render();});onSeg('gIncl',x=>{lsSet('gIncl',x==='1');render();});onSel('gMes',x=>{ST.mes=x;render();});
 }
@@ -1357,18 +1370,23 @@ function vSellout(v){
    +gLine(evM.map(mL),[{nome:'SKU/PDV',cor:'#7A3FB8',vals:evM.map(mm=>skuPdv(r,mm))}],{tl:evM.map(mF),parc:pI2,fmt:v=>v==null?'—':NF2.format(v),lab:v=>NF2.format(v)})+'</div>'
    +'<div class="card"><h3>Faturamento por mês</h3><div class="csub">Sell-out em R$'+(pI2>=0?' · '+mL(parc)+' parcial (ponto vazado)':'')+'</div>'
    +(()=>{if(m!==parc){const si_=evM.indexOf(m);return gLine(evM.map(mL),[{nome:'Faturamento',cor:'#012060',vals:evM.map(mm=>aggOf(r,mm).tot)}],{tl:evM.map(mF),parc:pI2,sel:si_})+cmpTxt(a.tot,ap?ap.tot:0,m);}
-      const R=pI2>=0?ritmoAnt(parc,(aggOf(r,prevM(parc))||{}).tot):null;const pi=R?evM.indexOf(R.pm):-1;
+      const R=pI2>=0?ritmoAnt(parc,(aggOf(r,prevM(parc))||{}).tot,H=>H[r]?H[r].tot:null):null;const pi=R?evM.indexOf(R.pm):-1;
       return gLine(evM.map(mL),[{nome:'Faturamento',cor:'#012060',vals:evM.map(mm=>aggOf(r,mm).tot)}],{tl:evM.map(mF),parc:pI2,ref:R?{i:pI2,v:R.v,lab:R.lab,prev:pi,pv:pi>=0?aggOf(r,evM[pi]).tot:0}:null})+ritmoTxt(pI2>=0?aggOf(r,parc).tot:0,R,parc);})()+'</div>'
    +'<div class="card"><h3>Cobertura por mês</h3><div class="csub">PDVs com compra no mês</div>'
-   +gLine(evM.map(mL),[{nome:'PDVs',cor:'#0069B4',vals:evM.map(mm=>aggOf(r,mm).npdv)}],{tl:evM.map(mF),parc:pI2,fmt:fN,lab:fN})+'</div></div>';
+   +(()=>{const vals=evM.map(mm=>aggOf(r,mm).npdv);if(m!==parc)return gLine(evM.map(mL),[{nome:'PDVs',cor:'#0069B4',vals}],{tl:evM.map(mF),parc:pI2,fmt:fN,lab:fN,sel:evM.indexOf(m)})+cmpTxt(a.npdv,ap?ap.npdv:0,m,0,fN);
+      const R=pI2>=0?ritmoAnt(parc,(aggOf(r,prevM(parc))||{}).npdv,H=>H[r]?H[r].npdv:null):null;const pi=R?evM.indexOf(R.pm):-1;
+      return gLine(evM.map(mL),[{nome:'PDVs',cor:'#0069B4',vals}],{tl:evM.map(mF),parc:pI2,fmt:fN,lab:fN,ref:R?{i:pI2,v:R.v,lab:R.lab,prev:pi,pv:pi>=0?vals[pi]:0}:null})+ritmoTxt(pI2>=0?aggOf(r,parc).npdv:0,R,parc,fN);})()+'</div></div>';
   const linMes=(mm,k)=>{const a2=aggOf(r,mm);let t=0;(a2&&a2.lin||[]).forEach(x=>{if(catKey(x[0])===k)t+=x[1];});return t;};
   const linN=(mm,k)=>{const a2=aggOf(r,mm);let t=0;(a2&&a2.lin||[]).forEach(x=>{if(catKey(x[0])===k)t+=x[2]||0;});return t;};
   h+='<div class="cats mini mb" data-sec="Faturamento por categoria">'+CAT_TOP.map(k=>'<div class="card" style="padding:12px 14px"><h3 style="font-size:13px"><i class="dot" style="background:'+CATS[k].cor+'"></i>'+CATS[k].nome+'<span class="sp"></span><span class="csub" style="margin:0;font-weight:500">'+fN(linN(m,k))+' PDVs em '+mL(m)+'</span></h3>'
    +(()=>{if(m!==parc){return gLine(evM.map(mm=>mL(mm).split('/')[0]),[{nome:CATS[k].nome,cor:CATS[k].cor==='#F5A800'?'#D99200':CATS[k].cor,vals:evM.map(mm=>linMes(mm,k))}],{tl:evM.map(mF),parc:pI2,w:340,h:170,sel:evM.indexOf(m)})+cmpTxt(linMes(m,k),linMes(pm,k),m,1);}
-     const R=pI2>=0?ritmoAnt(parc,linMes(prevM(parc),k)):null;
+     const R=pI2>=0?ritmoAnt(parc,linMes(prevM(parc),k),H=>H[r]?(H[r].lin[k]||[0])[0]:null):null;
      return gLine(evM.map(mm=>mL(mm).split('/')[0]),[{nome:CATS[k].nome,cor:CATS[k].cor==='#F5A800'?'#D99200':CATS[k].cor,vals:evM.map(mm=>linMes(mm,k))}],{tl:evM.map(mF),parc:pI2,w:340,h:170,ref:R?{i:pI2,v:R.v,lab:R.lab,nolab:1}:null})+ritmoMini(pI2>=0?linMes(parc,k):0,R);})()+'</div>').join('')+'</div>';
   h+='<div class="cats mini mb" data-sec="Positivação por categoria">'+CAT_TOP.map(k=>'<div class="card" style="padding:12px 14px"><h3 style="font-size:13px"><i class="dot" style="background:'+CATS[k].cor+'"></i>'+CATS[k].nome+'<span class="sp"></span><span class="csub" style="margin:0;font-weight:500">'+fP(aggOf(r,m)&&aggOf(r,m).npdv?linN(m,k)/aggOf(r,m).npdv*100:null)+' da base em '+mL(m)+'</span></h3>'
-   +gLine(evM.map(mm=>mL(mm).split('/')[0]),[{nome:'PDVs com '+CATS[k].nome,cor:CATS[k].cor==='#F5A800'?'#D99200':CATS[k].cor,vals:evM.map(mm=>linN(mm,k))}],{tl:evM.map(mF),parc:pI2,w:340,h:170,fmt:fN,lab:fN})+'</div>').join('')+'</div>';
+   +(()=>{const sr=[{nome:'PDVs com '+CATS[k].nome,cor:CATS[k].cor==='#F5A800'?'#D99200':CATS[k].cor,vals:evM.map(mm=>linN(mm,k))}],lb=evM.map(mm=>mL(mm).split('/')[0]),oo={tl:evM.map(mF),parc:pI2,w:340,h:170,fmt:fN,lab:fN};
+      if(m!==parc)return gLine(lb,sr,Object.assign(oo,{sel:evM.indexOf(m)}))+cmpTxt(linN(m,k),linN(pm,k),m,1,fN);
+      const R=pI2>=0?ritmoAnt(parc,linN(prevM(parc),k),H=>H[r]?(H[r].lin[k]||[0,0])[1]:null):null;
+      return gLine(lb,sr,Object.assign(oo,{ref:R?{i:pI2,v:R.v,lab:R.lab,nolab:1}:null}))+ritmoMini(pI2>=0?linN(parc,k):0,R,fN);})()+'</div>').join('')+'</div>';
   // por categoria (linha)
   const lin={},linP={};(a.lin||[]).forEach(x=>{const k=catKey(x[0]);const t=lin[k]||(lin[k]={rs:0,n:0});t.rs+=x[1];t.n+=x[2]||0;});
   (ap&&ap.lin||[]).forEach(x=>{const k=catKey(x[0]);const t=linP[k]||(linP[k]={rs:0,n:0});t.rs+=x[1];t.n+=x[2]||0;});
@@ -2552,7 +2570,7 @@ function ppListaWire(v){v.querySelectorAll('.pp-del').forEach(b=>b.onclick=()=>{
       {h:'Custo distribuidor R$/un',k:'cus',t:'rs',w:14},{h:'Imposto %',k:x=>x.imp!=null?+(x.imp*100).toFixed(2):null,t:'n1',w:10},{h:'Margem distribuidor %',k:x=>x.mg!=null?+(x.mg*100).toFixed(2):null,t:'n1',w:12},{h:'Cálculo',k:'modoT',t:'s',w:14},{h:'Preço distribuidor R$/un',k:'pd',t:'rs',w:14},{h:'Preço gôndola R$/un',k:'gond',t:'rs',w:13},
       {h:'Markup varejo',k:x=>x.mkV!=null?NF2.format(x.mkV)+'x':'',t:'s',w:11},{h:'Markup varejo %',k:x=>x.mkV!=null?+((x.mkV-1)*100).toFixed(1):null,t:'n1',w:11},{h:'Margem varejo %',k:x=>x.mgV!=null?+(x.mgV*100).toFixed(1):null,t:'n1',w:11},{h:'Markup total',k:x=>x.mkT!=null?NF2.format(x.mkT)+'x':'',t:'s',w:11},{h:'Markup total %',k:x=>x.mkT!=null?+((x.mkT-1)*100).toFixed(1):null,t:'n1',w:11}]}]),'Pesquisa_de_preco_'+hojeISO().split('-').reverse().join('-')+'.xlsx');};}
 /* ============ CLIENTES NO RAIO ============
-   GPS do celular (arquivo aberto no Chrome) ou um cliente como centro; clientes num raio de 100 m a 1 km. */
+   GPS do celular (arquivo aberto no Chrome) ou um cliente como centro; clientes num raio de 100 m a 5 km. */
 const RA={pos:null,acc:null,quando:null,fonte:null,raio:+(lsGet('raRaio')||100),rota:lsGet('raRota')||'',wid:null,pedido:false,erro:null,cq:'',ck:null,map:null,lyr:null,list:[]};
 const raFD=m=>m<1000?Math.round(m)+' m':(m/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' km';
 const raCnpj=c=>{c=String(c||'').replace(/\D/g,'');return c.length===14?c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5'):c.length===11?c.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/,'$1.$2.$3-$4'):c;};
@@ -2568,7 +2586,7 @@ function raSegue(on){if(RA.wid!=null){navigator.geolocation.clearWatch(RA.wid);R
 
 function vRaio(v){
   const ifr=vsNoIframe();
-  v.innerHTML='<div class="bar">'+seg('raR',[['100','100 m'],['250','250 m'],['500','500 m'],['1000','1 km']],String(RA.raio))
+  v.innerHTML='<div class="bar">'+seg('raR',[['100','100 m'],['250','250 m'],['500','500 m'],['1000','1 km'],['5000','5 km']],String(RA.raio))
    +seg('raRota',[['','AL + SE'],['AL','AL'],['SE','SE']],RA.rota)
    +'<button class="btn pri" id="raAtu">⟳ Atualizar localização</button>'
    +'<label class="ra-chk"><input type="checkbox" id="raSeg"'+(RA.wid!=null?' checked':'')+'> Acompanhar enquanto ando</label></div>'
@@ -2619,7 +2637,7 @@ function raDesenha(){const lst=document.getElementById('raLista');if(!lst)return
      +navLinks(c,'ra-nav')+'</div>';};
   lst.innerHTML=dentro.length?dentro.map((x,i)=>card(x,i,false)).join(''):perto.length?perto.map((x,i)=>card(x,i,true)).join(''):'<div class="empty">Nenhum cliente com localização perto daqui.</div>';
   lst.querySelectorAll('.ra-cli').forEach(el=>el.onclick=e=>{if(e.target.closest('.nav-l'))return;VS.k=el.dataset.k;go('visita');});
-  RA.list=dentro.length?dentro.concat(base.filter(x=>x.d>RA.raio&&x.d<=RA.raio*2.5)):perto;
+  RA.list=dentro.length?dentro.concat(base.filter(x=>x.d>RA.raio&&x.d<=Math.min(RA.raio*2.5,RA.raio+2000))):perto;
   raMapa(RA.list);
 }
 /* mapa: Leaflet + OpenStreetMap quando o painel está aberto direto no navegador; radar desenhado no link do Claude ou sem Leaflet */
@@ -2651,7 +2669,7 @@ function raMapa(L2){const box=document.getElementById('raMapa');if(!box)return;
   sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.innerHTML=h;}
 /* ============ SITE (login Supabase + publicar dados) ============
    Só age quando o painel roda como site (window.SITE, definido pelo index.html do site). */
-function siteDados(){return {v:new Date().toISOString(),por:(window.SITE_USER||{}).email||'',base:baseCompact(BASE),si:SI,ac:ACC,top:TOP,fant:FANT,mix:MIXF,pf:PF,geo:EMB_GEO,geoUser:GEO};}
+function siteDados(){return {v:new Date().toISOString(),por:(window.SITE_USER||{}).email||'',base:baseCompact(BASE),si:SI,ac:ACC,top:TOP,fant:FANT,mix:MIXF,pf:PF,geo:EMB_GEO,geoUser:GEO,ritHist:RIT_H};}
 async function sitePublicar(btn,msg){if(!window.SITE_SB)return;
   btn.disabled=true;msg.textContent='Compactando os dados…';
   try{const js=JSON.stringify(siteDados());
@@ -2659,17 +2677,21 @@ async function sitePublicar(btn,msg){if(!window.SITE_SB)return;
     msg.textContent='Enviando '+(gz.size/1048576).toLocaleString('pt-BR',{maximumFractionDigits:1})+' MB…';
     const {error}=await SITE_SB.storage.from('painel').upload('dados.json.gz',gz,{upsert:true,contentType:'application/gzip',cacheControl:'0'});
     if(error)throw error;
-    const v=JSON.parse(js).v;lsSet('pubV',v);try{await siteCacheSalva(gz);}catch(e){}
+    const v=JSON.parse(js).v;window.__sitePubOn=true;lsSet('pubV',v);window.__sitePubOn=false;try{localStorage.removeItem('camilv2_naoPub');const c=document.getElementById('siteNaoPub');if(c)c.style.display='none';}catch(e){}if(window.SITE_PUB){SITE_PUB.v=v;SITE_PUB.up=Date.now()+5000;}{const t=document.getElementById('siteVerTx');if(t)t.textContent='publicados em '+new Date(v).toLocaleString('pt-BR');}try{await siteCacheSalva(gz);}catch(e){}
     msg.innerHTML='✅ Publicado em '+new Date(v).toLocaleString('pt-BR')+'. Os outros aparelhos recebem ao abrir o site.';
   }catch(e){msg.innerHTML='<span style="color:#c0262d">Não consegui publicar: '+hx(e.message||String(e))+'</span>';}
   btn.disabled=false;}
+if(window.SITE){const _ls0=lsSet;lsSet=function(k,v){const r=_ls0(k,v);if(['base','si','ac','top'].includes(k)&&!window.__sitePubOn)try{localStorage.setItem('camilv2_naoPub','1');const c=document.getElementById('siteNaoPub');if(c)c.style.display='';}catch(e){}return r;};}
 if(window.SITE){const _vAt0=vAtualiza;vAtualiza=function(v){_vAt0(v);
   const pv=lsGet('pubV');
   v.insertAdjacentHTML('afterbegin','<div class="card mb site-pub"><h3>Site · publicar dados<span class="sp"></span><button class="btn sm ghost" id="siteSair">Sair</button></h3>'
    +'<div class="csub">Conectado como <b>'+hx((window.SITE_USER||{}).email||'')+'</b>. Depois de importar os arquivos abaixo, toque em <b>Publicar</b> para o site (e seus outros aparelhos) usar os dados novos.</div>'
-   +'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="sitePub">⬆ Publicar dados no site</button><span class="csub" id="sitePubMsg" style="margin:0">'+(pv?'Última versão neste aparelho: '+new Date(pv).toLocaleString('pt-BR'):'')+'</span></div></div>');
+   +'<div class="note warn" id="siteNaoPub" style="margin-top:10px'+(localStorage.getItem('camilv2_naoPub')?'':';display:none')+'"><b>Você importou arquivos que ainda não foram publicados.</b> Toque em <b>Publicar dados no site</b> para o celular e os outros aparelhos receberem.</div>'
+   +'<div class="site-ver">Dados abertos neste aparelho: <b id="siteVerTx">publicados em '+(window.SITE_PUB&&SITE_PUB.v?new Date(SITE_PUB.v).toLocaleString('pt-BR'):'—')+'</b>'+(window.SITE_PUB&&SITE_PUB.offline?' <span class="pill warn">sem internet — cópia guardada</span>':'')+'</div>'
+   +'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="sitePub">⬆ Publicar dados no site</button><button class="btn" id="siteBaixa">⟳ Baixar dados do site agora</button><span class="csub" id="sitePubMsg" style="margin:0"></span></div></div>');
   v.querySelectorAll('.note').forEach(n=>{if(/Cada arquivo atualiza/.test(n.textContent))n.innerHTML='Cada arquivo atualiza só o que é dele. Depois de importar, toque em <b>Publicar dados no site</b> para valer em todos os seus aparelhos.';});
   document.getElementById('sitePub').onclick=e=>sitePublicar(e.currentTarget,document.getElementById('sitePubMsg'));
+  document.getElementById('siteBaixa').onclick=()=>location.reload();
   document.getElementById('siteSair').onclick=async()=>{try{await SITE_SB.auth.signOut();}catch(e){}location.reload();};};}
 /* ============================== ESTOQUE ============================== */
 const ST_PILL={'Ruptura':'bad','Colocar pedido':'warn','Excesso':'bad','Analisar giro':'muted','Sem giro':'warn','Unidade suspeita':'warn','Ok':'ok','Inativo':'muted'};

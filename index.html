@@ -1175,8 +1175,27 @@ html.dark .ra-d{background:#2a3a5c}
 @media (min-width:761px){.side .nav{gap:2px}.side .nav button{padding:6px 12px;font-size:12.5px;gap:10px}.side .nav button svg{width:16px;height:16px}}
 @media (min-width:761px) and (max-height:760px){.side .nav button{padding:4px 12px;font-size:12px}}
 
+.site-ver{margin-top:8px;font-size:13px;color:var(--ink2)}
+
+/* marca CZAR360 */
+.czar{display:flex;align-items:center;gap:9px;margin-right:10px;padding-right:14px;border-right:1px solid var(--line);color:var(--tx);user-select:none}
+.czar .czi{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 6px rgba(26,163,240,.25))}.czar .czc{stroke:#012060}
+html.dark .czar .czc{stroke:#fff}
+.czt{display:flex;flex-direction:column;line-height:1}
+.czw{font-style:italic;font-weight:800;font-size:21px;letter-spacing:-.6px;white-space:nowrap}.czw b{font-weight:800;color:inherit}.czw i{font-style:italic;color:#1AA3F0;background:linear-gradient(90deg,#3FD3FF,#0A6BE8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.czt small{font-size:9.5px;font-style:italic;color:var(--ink3);margin-top:4px;white-space:nowrap;letter-spacing:.1px}
+@media (max-width:1280px){.czt small{display:none}}
+@media (max-width:1100px){.czt{display:none}.czar{padding-right:8px;margin-right:4px}.czar .czi{width:34px;height:34px}}
+@media (max-width:760px){.czar{border:0;padding:0;margin:0 2px 0 0}.czar .czi{width:30px;height:30px}}
+
 #gate{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(1200px 600px at 20% 0%,#0b3d91 0%,#012060 45%,#011030 100%);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #gate.off{display:none}
+.g-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;width:min(420px,100%)}
+.g-czar{display:flex;flex-direction:column;align-items:center;color:#fff}.g-czar .czi{width:96px;height:96px;filter:drop-shadow(0 4px 18px rgba(26,163,240,.45))}
+.g-czw{font-style:italic;font-weight:900;font-size:40px;letter-spacing:-1px;line-height:1;margin-top:4px}.g-czw i{color:#23C4F5;font-style:italic}
+.g-czl{width:220px;height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,#23C4F5,transparent)}
+.g-czs{font-style:italic;font-size:14px;color:#cfe3ff}
+@media (max-height:700px){.g-czar .czi{width:64px;height:64px}.g-czw{font-size:30px}.g-wrap{gap:14px}}
 .g-card{width:min(400px,100%);background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35);color:#0f1b2d}
 .g-logo{display:flex;align-items:center;gap:10px;margin-bottom:4px}.g-logo b{font-size:26px;color:#012060;letter-spacing:-.5px}
 .g-sub{color:#4a5568;font-size:14px;margin:0 0 18px}
@@ -1190,13 +1209,13 @@ html.dark .ra-d{background:#2a3a5c}
 @keyframes gs{to{transform:rotate(360deg)}}
 .g-pw{position:relative}.g-pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#4a5568;font:inherit;font-size:13px;font-weight:600;padding:6px;cursor:pointer}
 </style></head><body><div class="app" id="app"></div>
-<div id="gate"><div class="g-card" id="gCard">
+<div id="gate"><div class="g-wrap"><div class="g-czar"><svg class="czi" viewBox="-60 -60 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="czgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FD3FF"/><stop offset=".55" stop-color="#1AA3F0"/><stop offset="1" stop-color="#0A5FD8"/></linearGradient></defs><path d="M39.4 -30.8 A50 50 0 1 0 39.4 30.8 L36.7 26.8 A40 40 0 1 1 36.7 -26.8 Z" fill="url(#czgL)"/><path d="M-19 21 L-26 -11 L-11 1 L0 -21 L11 1 L26 -11 L19 21 Z" fill="none" stroke="#fff" stroke-width="4.6" stroke-linejoin="round" class="czc"/><g fill="#23C4F5"><circle cx="-27" cy="-13" r="5"/><circle cx="0" cy="-24" r="5"/><circle cx="27" cy="-13" r="5"/><rect x="-11" y="11" width="5.5" height="6" rx=".8"/><rect x="-2.75" y="6" width="5.5" height="11" rx=".8"/><rect x="5.5" y="0" width="5.5" height="17" rx=".8"/></g></svg><div class="g-czw"><b>CZAR</b><i>360</i></div><div class="g-czl"></div><div class="g-czs">Domine os dados. Conquiste o mercado.</div></div><div class="g-card" id="gCard">
  <div class="g-logo"><svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#012060" stroke-width="4"/><path d="M27 14a9 9 0 1 0 0 12" fill="none" stroke="#012060" stroke-width="4" stroke-linecap="round"/></svg><b>Camil</b></div>
  <p class="g-sub">Painel de Vendas · Canal Indireto NE</p>
  <div id="gBody"><div class="g-spin"></div></div>
-</div></div>
+</div></div></div>
 <script>
-const SUPA_URL='https://kflpwnelxiskqspyuicv.supabase.co',SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmbHB3bmVseGlza3FzcHl1aWN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTk5NjIsImV4cCI6MjExMTI5NTk2Mn0.tIi9GXSjJwwZ-nTm0JVmLQbG_6VJmL7tWNAmZMOdk98',APP_V='c0a32be395';
+const SUPA_URL='https://kflpwnelxiskqspyuicv.supabase.co',SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmbHB3bmVseGlza3FzcHl1aWN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTk5NjIsImV4cCI6MjExMTI5NTk2Mn0.tIi9GXSjJwwZ-nTm0JVmLQbG_6VJmL7tWNAmZMOdk98',APP_V='c0432a6555';
 window.SITE=true;
 {
 const $=id=>document.getElementById(id);
@@ -1237,7 +1256,11 @@ async function sair(){try{await window.SITE_SB.auth.signOut();}catch(e){}locatio
 const errTxt=e=>{if(!e)return 'erro desconhecido';const st=e.statusCode||e.status||(e.originalError&&e.originalError.status)||'';let m=e.message||e.error||'';if(!m||m==='{}'){try{m=JSON.stringify(e);}catch(x){m=String(e);}}return (st?'['+st+'] ':'')+m;};
 async function existeArquivo(){const {data,error}=await window.SITE_SB.storage.from('painel').list('',{limit:100,search:'dados'});if(error)throw error;return (data||[]).some(f=>f.name==='dados.json.gz');}
 async function carregar(){telaCarregando('Baixando os dados…');let blob=null,offline=false;
-  try{const {data,error}=await window.SITE_SB.storage.from('painel').download('dados.json.gz');
+  try{let data=null,error=null;
+    /* link assinado + no-store: garante a versão mais nova (sem cache do navegador/CDN) */
+    try{const sg=await window.SITE_SB.storage.from('painel').createSignedUrl('dados.json.gz',120);
+      if(sg.error)throw sg.error;const r=await fetch(sg.data.signedUrl+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);data=await r.blob();}
+    catch(e1){({data,error}=await window.SITE_SB.storage.from('painel').download('dados.json.gz'));}
     if(error){let ex=null;try{ex=await existeArquivo();}catch(e2){}
       if(ex===false){const c=await cacheLe();if(!c){telaPrimeiraCarga();return;}blob=c;}
       else throw error;}
@@ -1249,9 +1272,10 @@ async function carregar(){telaCarregando('Baixando os dados…');let blob=null,o
 function telaErro(m){$('gBody').innerHTML='<div class="g-msg err">'+esc(m)+'</div><button class="g-btn" id="gTry">Tentar de novo</button><button class="g-btn sec" id="gEnv">Enviar arquivo de dados</button><button class="g-btn sec" id="gOut">Sair</button>';
   $('gTry').onclick=carregar;$('gEnv').onclick=telaPrimeiraCarga;$('gOut').onclick=sair;}
 function iniciar(d,offline){
-  const P='camilv2_';
+  const P='camilv2_';window.SITE_PUB={v:d.v,por:d.por||'',offline:!!offline};setTimeout(()=>checaNovo(true),1500);
   /* versão publicada nova → descarta importações antigas deste aparelho */
   if(localStorage.getItem(P+'pubV')!==JSON.stringify(d.v)){['base','si','ac','top'].forEach(k=>localStorage.removeItem(P+k));localStorage.setItem(P+'pubV',JSON.stringify(d.v));}
+  if(d.ritHist){let h={};try{h=JSON.parse(localStorage.getItem(P+'ritHist')||'{}')||{};}catch(e){}for(const m in d.ritHist){h[m]=Object.assign({},d.ritHist[m],h[m]||{});}localStorage.setItem(P+'ritHist',JSON.stringify(h));}
   if(d.geoUser){let g={};try{g=JSON.parse(localStorage.getItem(P+'geo')||'{}')||{};}catch(e){}localStorage.setItem(P+'geo',JSON.stringify(Object.assign({},d.geoUser,g)));}
   window.EMB_TOP=d.top;window.EMB_BASE=d.base;window.EMB_FANT=d.fant;window.EMB_SI=d.si;window.EMB_AC=d.ac;window.EMB_MIX=d.mix;window.EMB_PF=d.pf;window.EMB_GEO=d.geo||{};
   telaCarregando('Abrindo o painel…');
@@ -1265,6 +1289,20 @@ async function inicio(){const c=cfg();if(!c.u||!c.k){telaSetup();return;}
   window.SITE_SB=window.supabase.createClient(c.u,c.k,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'camil-site-auth'}});
   const {data:{session}}=await window.SITE_SB.auth.getSession();
   if(session){window.SITE_USER=session.user;carregar();}else telaLogin();}
+
+/* ao voltar para o site (app do celular aberto em segundo plano), avisa se há dados mais novos publicados */
+let ultChk=0;
+async function checaNovo(force){if(!window.SITE_SB||!window.SITE_PUB||(!force&&Date.now()-ultChk<30000))return;ultChk=Date.now();
+  try{const {data,error}=await window.SITE_SB.storage.from('painel').list('',{limit:100,search:'dados'});if(error)return;
+    const f=(data||[]).find(x=>x.name==='dados.json.gz');if(!f)return;const up=new Date(f.updated_at||f.created_at).getTime();
+    if(!window.SITE_PUB.up){window.SITE_PUB.up=up;return;}
+    if(up>window.SITE_PUB.up+1000&&!document.getElementById('siteNovo')){const b=document.createElement('div');b.id='siteNovo';
+      b.innerHTML='Há dados mais novos publicados ('+new Date(up).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'). <button>Atualizar agora</button>';
+      b.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9000;background:#0b4fae;color:#fff;padding:10px 14px;border-radius:12px;font:600 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center;max-width:94vw';
+      b.querySelector('button').style.cssText='border:0;background:#fff;color:#0b4fae;font:700 13px system-ui,sans-serif;padding:7px 12px;border-radius:8px;cursor:pointer';
+      b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checaNovo();});
+setInterval(checaNovo,5*60000);
 inicio();
 }
 </script>
