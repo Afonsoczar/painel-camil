@@ -2681,6 +2681,19 @@ async function sitePublicar(btn,msg){if(!window.SITE_SB)return;
     msg.innerHTML='✅ Publicado em '+new Date(v).toLocaleString('pt-BR')+'. Os outros aparelhos recebem ao abrir o site.';
   }catch(e){msg.innerHTML='<span style="color:#c0262d">Não consegui publicar: '+hx(e.message||String(e))+'</span>';}
   btn.disabled=false;}
+async function sitePacote(f,msg){if(!f||!window.SITE_SB)return;
+  if(!confirm('Substituir os dados do site pelo pacote '+f.name+'? As localizações salvas e o histórico de ritmo são mantidos.'))return;
+  msg.textContent='Lendo o pacote…';
+  try{const d=await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).json();
+    if(!d||!d.base||!d.si)throw new Error('arquivo não é um pacote de dados do painel');
+    d.geoUser=Object.assign({},d.geoUser||{},GEO||{});const h=JSON.parse(JSON.stringify(d.ritHist||{}));for(const m in (RIT_H||{}))h[m]=Object.assign({},h[m]||{},RIT_H[m]);d.ritHist=h;
+    d.v=new Date().toISOString();d.por=(window.SITE_USER||{}).email||'';
+    const gz=await new Response(new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'))).blob();
+    msg.textContent='Enviando '+(gz.size/1048576).toLocaleString('pt-BR',{maximumFractionDigits:1})+' MB…';
+    const {error}=await SITE_SB.storage.from('painel').upload('dados.json.gz',gz,{upsert:true,contentType:'application/gzip',cacheControl:'0'});if(error)throw error;
+    try{localStorage.removeItem('camilv2_naoPub');}catch(e){}
+    msg.innerHTML='✅ Pacote publicado. Recarregando…';setTimeout(()=>location.reload(),900);
+  }catch(e){msg.innerHTML='<span style="color:#c0262d">Não consegui carregar o pacote: '+hx(e.message||String(e))+'</span>';}}
 if(window.SITE){const _ls0=lsSet;lsSet=function(k,v){const r=_ls0(k,v);if(['base','si','ac','top'].includes(k)&&!window.__sitePubOn)try{localStorage.setItem('camilv2_naoPub','1');const c=document.getElementById('siteNaoPub');if(c)c.style.display='';}catch(e){}return r;};}
 if(window.SITE){const _vAt0=vAtualiza;vAtualiza=function(v){_vAt0(v);
   const pv=lsGet('pubV');
@@ -2688,10 +2701,11 @@ if(window.SITE){const _vAt0=vAtualiza;vAtualiza=function(v){_vAt0(v);
    +'<div class="csub">Conectado como <b>'+hx((window.SITE_USER||{}).email||'')+'</b>. Depois de importar os arquivos abaixo, toque em <b>Publicar</b> para o site (e seus outros aparelhos) usar os dados novos.</div>'
    +'<div class="note warn" id="siteNaoPub" style="margin-top:10px'+(localStorage.getItem('camilv2_naoPub')?'':';display:none')+'"><b>Você importou arquivos que ainda não foram publicados.</b> Toque em <b>Publicar dados no site</b> para o celular e os outros aparelhos receberem.</div>'
    +'<div class="site-ver">Dados abertos neste aparelho: <b id="siteVerTx">publicados em '+(window.SITE_PUB&&SITE_PUB.v?new Date(SITE_PUB.v).toLocaleString('pt-BR'):'—')+'</b>'+(window.SITE_PUB&&SITE_PUB.offline?' <span class="pill warn">sem internet — cópia guardada</span>':'')+'</div>'
-   +'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="sitePub">⬆ Publicar dados no site</button><button class="btn" id="siteBaixa">⟳ Baixar dados do site agora</button><span class="csub" id="sitePubMsg" style="margin:0"></span></div></div>');
+   +'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="sitePub">⬆ Publicar dados no site</button><button class="btn" id="siteBaixa">⟳ Baixar dados do site agora</button><label class="btn" title="Substitui os dados do site por um pacote dados.json.gz gerado pelo Claude">📦 Carregar pacote (.gz)<input type="file" id="sitePac" accept=".gz,application/gzip" hidden></label><span class="csub" id="sitePubMsg" style="margin:0"></span></div></div>');
   v.querySelectorAll('.note').forEach(n=>{if(/Cada arquivo atualiza/.test(n.textContent))n.innerHTML='Cada arquivo atualiza só o que é dele. Depois de importar, toque em <b>Publicar dados no site</b> para valer em todos os seus aparelhos.';});
   document.getElementById('sitePub').onclick=e=>sitePublicar(e.currentTarget,document.getElementById('sitePubMsg'));
   document.getElementById('siteBaixa').onclick=()=>location.reload();
+  document.getElementById('sitePac').onchange=e=>sitePacote(e.target.files[0],document.getElementById('sitePubMsg'));
   document.getElementById('siteSair').onclick=async()=>{try{await SITE_SB.auth.signOut();}catch(e){}location.reload();};};}
 /* ============================== ESTOQUE ============================== */
 const ST_PILL={'Ruptura':'bad','Colocar pedido':'warn','Excesso':'bad','Analisar giro':'muted','Sem giro':'warn','Unidade suspeita':'warn','Ok':'ok','Inativo':'muted'};
