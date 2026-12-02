@@ -1116,7 +1116,7 @@ function salvarAC(RAW){ACC=compactar(RAW);lsSet('ac',ACC);montarEstoque();}
 /* =====================================================================
    INTERFACE · navegação, gráficos, Visão geral, Sell-out
    ===================================================================== */
-const ICON={raio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" stroke-dasharray="2 2.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>',tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',gc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/></svg>',balanca:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M12 7 12 5"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>',gs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>',moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+const ICON={hist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="vertical-align:-3px"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>',raio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" stroke-dasharray="2 2.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>',tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',gc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/></svg>',balanca:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M12 7 12 5"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>',gs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>',moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
  so:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg>',
  cli:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg>',
@@ -1262,13 +1262,33 @@ function ritmoMini(atual,R,F){if(!R)return '';F=F||fRc;const k=NOCMP;NOCMP=false
 function cmpTxt(atual,ant,m,mini,F){F=F||fRc;const pm=prevM(m);if(!(ant>0))return '';const k=NOCMP;NOCMP=false;const b=badge(dPct(atual,ant));NOCMP=k;
   return mini?'<div class="ritmo sm"><span>'+mL(m).split('/')[0]+': <b>'+(HIDE?'•••':F(atual))+'</b> vs '+mL(pm).split('/')[0]+': <b>'+(HIDE?'•••':F(ant))+'</b></span>'+b+'</div>'
    :'<div class="ritmo"><span>'+mL(m)+': <b>'+(HIDE?'•••':F(atual))+'</b></span><span>'+mL(pm)+' (mês fechado): <b>'+(HIDE?'•••':F(ant))+'</b></span>'+b+' <span class="csub" style="margin:0">vs mês anterior</span></div>';}
+/* posiciona os números dos gráficos de linha sem sobrepor: tenta acima/abaixo (e mais longe, e deslocado para os lados), evita outros números, pontos e linhas */
+function gLineLabs(LB,SG,g){const fs=g.fs,hh=fs+1,top=2,bot=g.mt+g.ih-2,placed=[];let out='';
+  const pts=SG.flat(),segs=[];SG.forEach(a=>{for(let k=1;k<a.length;k++)segs.push([a[k-1],a[k]]);});
+  const ovl=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  const segHit=(r,a,b)=>{let c=0;for(let t=0;t<=1.0001;t+=0.1){const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;if(x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])c++;}return c;};
+  LB.sort((a,b)=>(a.opt-b.opt)||(a.pri-b.pri));
+  LB.forEach(L=>{const w=L.txt.length*fs*0.6+3,up=[L.py-8,L.py-8-hh,L.py-8-2*hh],dn=[L.py+fs+6,L.py+fs+6+hh,L.py+fs+6+2*hh];
+    const ys=L.pref==='down'?[dn[0],up[0],dn[1],up[1],dn[2],up[2]]:[up[0],dn[0],up[1],dn[1],up[2],dn[2]];
+    let best=null;(L.opt?ys.slice(0,2):ys).forEach((by,k)=>(L.opt?[0]:[0,-.45,.45]).forEach((dx,m)=>{let x=L.x+dx*w;x=Math.max(w/2+1,Math.min(g.W-w/2-1,x));
+      const r=[x-w/2,by-fs*0.82,x+w/2,by+fs*0.22];if(r[1]<top||r[3]>bot+fs*0.3)return;
+      let sc=k*10+m*5;placed.forEach(q=>{sc+=ovl(r,q)*40;});
+      pts.forEach(p=>{sc+=ovl(r,[p[0]-5,p[1]-5,p[0]+5,p[1]+5])*(p[0]===L.x&&p[1]===L.py?40:6);});
+      segs.forEach(sg=>{sc+=segHit(r,sg[0],sg[1])*3;});
+      if(!best||sc<best.sc)best={sc,x,by,r};}));
+    if(!best){const by=L.pref==='down'&&L.py+fs+6<=bot?L.py+fs+6:L.py-8;best={x:L.x,by,r:[L.x-w/2,by-fs*.82,L.x+w/2,by+fs*.22],sc:0};}
+    if(L.opt&&(placed.some(q=>ovl(best.r,q)>2)||pts.some(p=>!(p[0]===L.x&&p[1]===L.py)&&ovl(best.r,[p[0]-4,p[1]-4,p[0]+4,p[1]+4])>1)))return;
+    placed.push(best.r);
+    out+='<text class="vl'+(L.cls?' '+L.cls:'')+'" x="'+best.x.toFixed(1)+'" y="'+best.by.toFixed(1)+'" text-anchor="middle"'+(L.cor?' style="fill:'+tc(L.cor)+'"':'')+'>'+L.txt+'</text>';});
+  return out;}
 function gLine(labels,series,o){const _A=[labels,series,o||{}];series=series.map(x=>Object.assign({},x,{cor:tc(x.cor)}));o=o||{};if(innerWidth<=760)labels=labels.map(l=>String(l).replace(/\/\d\d$/,''));const id=CH.length;CH.push({labels,series,fmt:o.fmt||fR,tl:o.tl||labels,ref:o.ref,re:(w,h)=>gLine(_A[0],_A[1],Object.assign({},_A[2],{w,h,big:1}))});
-  const W=innerWidth<=760&&!o.big?Math.min(o.w||560,Math.max(320,innerWidth-36)):(o.w||560),H=o.h||220,ml=o.ml||10,mr=o.mr||10,mt=22,mb=24,iw=W-ml-mr,ih=H-mt-mb,n=labels.length;
+  const W=innerWidth<=760&&!o.big?Math.min(o.w||560,Math.max(320,innerWidth-36)):(o.w||560),H=o.h||220,ml=o.ml||10,mr=o.mr||10,mt=22,mb=o.foot?40:24,iw=W-ml-mr,ih=H-mt-mb,n=labels.length;
   const all=series.flatMap(s=>s.vals.filter(v=>v!=null));const max=Math.max(1,...all),min0=0;
   const x=i=>ml+(n<=1?iw/2:iw*(i+.5)/n),y=v=>mt+ih-((v-min0)/(max-min0))*ih*0.92;
   let s='<svg viewBox="0 0 '+W+' '+H+'">';
   s+='<line class="gl" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+(mt+ih)+'" y2="'+(mt+ih)+'"/>';
   if(o.sel!=null&&o.sel>=0)s+='<rect x="'+(x(o.sel)-iw/n/2+3)+'" y="'+(mt-4)+'" width="'+(iw/n-6)+'" height="'+(ih+mb)+'" rx="8" fill="'+tc('#EAF1FB')+'" opacity=".8"/>';
+  const LB=[],SG=[];
   series.forEach((se,j)=>{const pts=se.vals.map((v,i)=>v==null?null:[x(i),y(v),v,i]).filter(Boolean);if(!pts.length)return;
     const ult=o.parc!=null&&o.parc>=0?o.parc:-1;
     if(series.length===1){const ar='M'+pts[0][0]+','+(mt+ih)+pts.map(p=>' L'+p[0]+','+p[1]).join('')+' L'+pts[pts.length-1][0]+','+(mt+ih)+'Z';s+='<path d="'+ar+'" fill="'+se.cor+'" fill-opacity=".08"/>';}
@@ -1276,11 +1296,14 @@ function gLine(labels,series,o){const _A=[labels,series,o||{}];series=series.map
     s+='<path d="'+seg(ult>=0?pts.filter(p=>p[3]<ult):pts)+'" fill="none" stroke="'+se.cor+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
     if(ult>=0){const a=pts.find(p=>p[3]===ult-1),b=pts.find(p=>p[3]===ult);if(a&&b)s+='<path d="M'+a[0]+','+a[1]+' L'+b[0]+','+b[1]+'" fill="none" stroke="'+se.cor+'" stroke-width="2" stroke-dasharray="4 4"/>';}
     pts.forEach(p=>{const parc=p[3]===ult;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="'+(parc?tc('#fff'):se.cor)+'" stroke="'+se.cor+'" stroke-width="2"/>';
-      if(o.labels!==false)s+='<text class="vl" x="'+p[0]+'" y="'+(p[1]-9)+'" text-anchor="middle">'+(HIDE?'•••':(o.lab||fLab)(p[2]))+'</text>';});});
+      let lp=se.lab!=null?(typeof se.lab==='function'?se.lab(p[3]):se.lab):(o.labels!==false?'up':false);let opt=false;if(lp&&typeof lp==='object'){opt=!!lp.opt;lp=lp.p;}
+      if(lp)LB.push({x:p[0],py:p[1],j,pref:lp,opt,pri:se.labPri!=null?se.labPri:j,txt:HIDE?'•••':(o.lab||fLab)(p[2]),cls:se.labCls,cor:se.labCor});});
+    SG.push(pts);});
+  s+=gLineLabs(LB,SG,{W,mt,ih,fs:o.big&&innerWidth>760?12.5:(innerWidth<=760?9.5:10)});
   if(o.ref&&o.ref.i>=0){const rx=x(o.ref.i),ry=y(o.ref.v),hw=Math.min(iw/n/2-4,o.big?40:14),rc=tc('#D9480F');
     s+='<line x1="'+(rx-hw)+'" x2="'+(rx+hw)+'" y1="'+ry+'" y2="'+ry+'" stroke="'+rc+'" stroke-width="2" stroke-dasharray="5 3"/><path d="M'+rx+','+(ry-5)+' l5,5 l-5,5 l-5,-5z" fill="'+rc+'"/>';
     if(!o.ref.nolab||o.big)s+='<text class="vl" x="'+(rx-hw-4)+'" y="'+(ry+(o.big?-6:4))+'" text-anchor="end" style="fill:'+rc+'">'+(HIDE?'•••':fLab(o.ref.v))+'</text>';}
-  labels.forEach((l,i)=>{s+='<text class="ax" x="'+x(i)+'" y="'+(H-7)+'" text-anchor="middle">'+hx(l)+'</text><rect class="hit" data-ch="'+id+'" data-i="'+i+'" x="'+(x(i)-iw/n/2)+'" y="'+mt+'" width="'+(iw/n)+'" height="'+ih+'"/>';});
+  labels.forEach((l,i)=>{const ft=o.foot?o.foot(i,iw/n):null;if(ft)s+='<text class="vp'+(ft.cp?' cp':'')+'" x="'+x(i)+'" y="'+(H-5)+'" text-anchor="middle" style="fill:'+tc(ft.c)+'"'+(ft.op?' opacity="'+ft.op+'"':'')+'>'+ft.t+'</text>';s+='<text class="ax" x="'+x(i)+'" y="'+(H-(o.foot?22:7))+'" text-anchor="middle">'+hx(l)+'</text><rect class="hit" data-ch="'+id+'" data-i="'+i+'" x="'+(x(i)-iw/n/2)+'" y="'+mt+'" width="'+(iw/n)+'" height="'+ih+'"/>';});
   s+='</svg>';
   const leg=series.length>1?'<div class="legend">'+series.map(se=>'<span><i class="dot" style="background:'+se.cor+'"></i>'+hx(se.nome)+'</span>').join('')+'</div>':'';
   return leg+'<div class="chart">'+s+'</div>';}
@@ -2669,7 +2692,7 @@ function raMapa(L2){const box=document.getElementById('raMapa');if(!box)return;
   sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.innerHTML=h;}
 /* ============ SITE (login Supabase + publicar dados) ============
    Só age quando o painel roda como site (window.SITE, definido pelo index.html do site). */
-function siteDados(){return {v:new Date().toISOString(),por:(window.SITE_USER||{}).email||'',base:baseCompact(BASE),si:SI,ac:ACC,top:TOP,fant:FANT,mix:MIXF,pf:PF,geo:EMB_GEO,geoUser:GEO,ritHist:RIT_H};}
+function siteDados(){return {v:new Date().toISOString(),por:(window.SITE_USER||{}).email||'',base:baseCompact(BASE),si:SI,ac:ACC,top:TOP,fant:FANT,mix:MIXF,pf:PF,geo:EMB_GEO,geoUser:GEO,ritHist:RIT_H,hist:HIST};}
 async function sitePublicar(btn,msg){if(!window.SITE_SB)return;
   btn.disabled=true;msg.textContent='Compactando os dados…';
   try{const js=JSON.stringify(siteDados());
@@ -2694,7 +2717,7 @@ async function sitePacote(f,msg){if(!f||!window.SITE_SB)return;
     try{localStorage.removeItem('camilv2_naoPub');}catch(e){}
     msg.innerHTML='✅ Pacote publicado. Recarregando…';setTimeout(()=>location.reload(),900);
   }catch(e){msg.innerHTML='<span style="color:#c0262d">Não consegui carregar o pacote: '+hx(e.message||String(e))+'</span>';}}
-if(window.SITE){const _ls0=lsSet;lsSet=function(k,v){const r=_ls0(k,v);if(['base','si','ac','top'].includes(k)&&!window.__sitePubOn)try{localStorage.setItem('camilv2_naoPub','1');const c=document.getElementById('siteNaoPub');if(c)c.style.display='';}catch(e){}return r;};}
+if(window.SITE){const _ls0=lsSet;lsSet=function(k,v){const r=_ls0(k,v);if(['base','si','ac','top','hist'].includes(k)&&!window.__sitePubOn)try{localStorage.setItem('camilv2_naoPub','1');const c=document.getElementById('siteNaoPub');if(c)c.style.display='';}catch(e){}return r;};}
 if(window.SITE){const _vAt0=vAtualiza;vAtualiza=function(v){_vAt0(v);
   const pv=lsGet('pubV');
   v.insertAdjacentHTML('afterbegin','<div class="card mb site-pub"><h3>Site · publicar dados<span class="sp"></span><button class="btn sm ghost" id="siteSair">Sair</button></h3>'
@@ -2707,6 +2730,146 @@ if(window.SITE){const _vAt0=vAtualiza;vAtualiza=function(v){_vAt0(v);
   document.getElementById('siteBaixa').onclick=()=>location.reload();
   document.getElementById('sitePac').onchange=e=>sitePacote(e.target.files[0],document.getElementById('sitePubMsg'));
   document.getElementById('siteSair').onclick=async()=>{try{await SITE_SB.auth.signOut();}catch(e){}location.reload();};};}
+/* ============ HISTÓRICO DOS DISTRIBUIDORES ANTERIORES (Mafrios AL · Açaí SE) + ANO CONTRA ANO ============
+   Fonte: planilha "Gestão disty" (aba One Page): sell-out R$, caixas, cobertura e R$/cobertura por categoria, mês a mês. */
+const HIST_DIST={al:'Mafrios',se:'Açaí'};
+let HIST=lsGet('hist')||(typeof EMB_HIST!=='undefined'&&EMB_HIST?EMB_HIST:{});
+const MES3=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+function lerGestaoDisty(A){
+  const out={};let modo=null,cat=null;const num=v=>{if(v==null||v==='')return undefined;if(v==='-')return 0;const n=typeof v==='number'?v:pnum(v);return n==null?undefined:n;};
+  const cel=(ym)=>out[ym]||(out[ym]={rs:null,cx:null,n:null,lin:{}});
+  let jF=-1;for(const row of A){if(!row)continue;const j=row.findIndex(x=>sa(x==null?'':String(x))==='JAN');if(j>=3){jF=j;break;}}
+  if(jF<0)throw new Error('não achei a linha dos meses (Jan…Dez).');const jC=jF-3,jE=jF-1;
+  for(const row of A){if(!row)continue;const C=row[jC],E=row[jE];const cs=sa(C==null?'':String(C));
+    if(cs==='FD/CX'){modo='cx';continue;}
+    if(/^CATEGORIA R\$/.test(cs)){modo='catrs';cat=null;continue;}
+    if(/^R\$/.test(cs)){modo='rs';continue;}
+    if(cs==='BASE ATIVA'){modo='cob';continue;}
+    if(/^CATEGORIA COB/.test(cs)){modo=sa(E==null?'':String(E))==='PERIODO'?'catcob':null;cat=null;continue;}
+    if(cs==='CATEGORIA'||/^% COB/.test(cs)){modo=null;continue;}
+    if(!modo)continue;
+    let ano=null;
+    if(modo==='catrs'||modo==='catcob'){if(C&&typeof C==='string'&&!/^(YOY|YTD)/.test(cs))cat=catKey(C);ano=+E;if(!cat)continue;}
+    else ano=+C;
+    if(!(ano>=2000&&ano<2100))continue;
+    for(let i=0;i<12;i++){const v=num(row[jF+i]);if(v===undefined)continue;const ym=ano+'-'+String(i+1).padStart(2,'0');const x=cel(ym);
+      if(modo==='rs')x.rs=v;else if(modo==='cx')x.cx=v;else if(modo==='cob')x.n=v;
+      else{const L=x.lin[cat]||(x.lin[cat]=[0,0]);if(modo==='catrs')L[0]+=v;else L[1]+=v;}}}
+  Object.keys(out).forEach(k=>{const x=out[k];if(x.rs==null&&x.n==null&&x.cx==null&&!Object.keys(x.lin).length)delete out[k];});
+  if(!Object.keys(out).length)throw new Error('não reconheci a aba One Page (Sell out em R$, Fd/Cx, Cobertura e Categoria).');
+  return out;}
+/* caixas do Mtrix por rota e mês (somadas dos PDVs) */
+function cxMes(r,m){const k=BASE.importadoEm+'|'+BASE.cli.length;if(cxMes._k!==k){cxMes._k=k;cxMes._c={};}
+  const c=cxMes._c;if(!c[r]){const o={};BASE.cli.forEach(cl=>{if(String(cl.r).toLowerCase()!==r)return;for(const pi in cl.p)for(const mm in cl.p[pi]){const q=cl.p[pi][mm][1];if(q)o[mm]=(o[mm]||0)+q;}});c[r]=o;}
+  return c[r][m]||null;}
+/* valor de uma rota num mês: Mtrix (distribuidor atual) quando existe; senão o histórico do anterior */
+function hVal(r,m,met,cat){const a=aggOf(r,m);
+  if(a&&(a.tot||a.npdv)){if(cat){const L=(a.lin||[]).filter(x=>catKey(x[0])===cat);if(!L.length)return {v:0,f:'atual'};return {v:met==='n'?L.reduce((s,x)=>s+(x[2]||0),0):L.reduce((s,x)=>s+(x[1]||0),0),f:'atual'};}
+    return {v:met==='rs'?a.tot:met==='n'?a.npdv:cxMes(r,m),f:'atual'};}
+  const h=(HIST[r]||{})[m];if(!h)return null;
+  if(cat){const L=h.lin[cat];return {v:L?(met==='n'?L[1]:L[0]):0,f:'hist'};}
+  return {v:met==='rs'?h.rs:met==='n'?h.n:h.cx,f:'hist'};}
+function hValR(rotas,m,met,cat){let t=0,ok=false,f=new Set();rotas.forEach(r=>{const x=hVal(r,m,met,cat);if(x&&x.v!=null){t+=x.v;ok=true;f.add(x.f);}});return ok?{v:t,f:[...f]}:null;}
+const hFmt=met=>met==='rs'?fRc:fN;
+const hPct=(a,b)=>!(b>0)||a==null?'<span class="muted">—</span>':(()=>{const p=(a-b)/b;return '<span class="pill '+(p>=0?'ok':'bad')+'">'+(p>=0?'▲ ':'▼ ')+NF1.format(Math.abs(p)*100)+'%</span>';})();
+function histTem(rotas){return rotas.some(r=>HIST[r]&&Object.keys(HIST[r]).length);}
+function histCard(rotas,mSel){
+  if(!histTem(rotas))return '';
+  const on=!!ST.histOn,nomes=rotas.map(r=>HIST_DIST[r]+' ('+r.toUpperCase()+')').join(' e ');
+  const hm=[...new Set(rotas.flatMap(r=>Object.keys(HIST[r]||{})))].sort();
+  let h='<div class="card mb hist-c" data-sec="Histórico · ano contra ano"><h3>'+ICON.hist+'&nbsp;Histórico · ano contra ano<span class="sp"></span><button class="btn sm'+(on?' pri':'')+'" id="histTg">'+(on?'✓ Histórico incluído':'📜 Incluir histórico')+'</button></h3>';
+  if(!on)return h+'<div class="csub">Inclui '+nomes+', distribuidor'+(rotas.length>1?'es':'')+' anterior'+(rotas.length>1?'es':'')+', de '+mL(hm[0])+' a '+mL(hm[hm.length-1])+', para comparar cada mês com o mesmo mês do ano anterior e ver a evolução da nova distribuição.</div></div>';
+  const met=ST.histMet==='n'?'n':'rs';
+  const anos=[...new Set(hm.concat(MX.meses).map(m=>m.slice(0,4)))].sort();
+  const parc=mxParcial();
+  const corAno=j=>j===anos.length-1?'#E8A100':j===anos.length-2?'#0069B4':'#AEB9CC';
+  const series=anos.map((a,j)=>({nome:a+(j===anos.length-1?' (atual)':''),cor:corAno(j),vals:MES3.map((_,i)=>{const m=a+'-'+String(i+1).padStart(2,'0');const x=hValR(rotas,m,met);return x?x.v:null;})}));
+  const labPos=(i,cur)=>{const c=series[anos.length-1].vals[i],p=anos.length>1?series[anos.length-2].vals[i]:null;const cima=c==null||p==null||c>=p;return cur?(cima?'up':'down'):(cima?'down':'up');};
+  const ia=anos.length-1,pI=parc&&parc.slice(0,4)===anos[ia]?+parc.slice(5,7)-1:-1;
+  h+='<div class="bar" style="margin:4px 0 6px">'+seg('histMet',[['rs','Sell-out R$'],['n','Cobertura (PDVs)']],met)+'</div>';
+  const iTxt='Números: em cada mês, os dois anos mais recentes com dado ('+anos[anos.length-1]+' em laranja, '+(anos[anos.length-2]||'')+' em azul'+(anos.length>2?', '+anos[0]+' em cinza nos meses sem '+anos[anos.length-1]:'')+').<br><br>Embaixo de cada mês: % de crescimento do ano mais recente sobre o anterior'+(anos.length>2?' (mais claro onde ainda não há '+anos[anos.length-1]+': '+anos[anos.length-2]+' × '+anos[anos.length-3]+')':'')+'. Acima de 1.000% aparece em vezes (ex.: 45× = 45 vezes o ano anterior).<br><br>Passe o mouse ou toque no mês para ver todos os anos.';
+  h+='<div class="csub">Até '+mL(hm[hm.length-1])+': '+nomes+' · depois: Rota (Mtrix). '+(pI>=0?mL(parc)+' parcial (ponto vazado). ':'')+iInfo(iTxt)+'</div>';
+  h+=gLine(MES3,histLabs(series,1),{tl:MES3,fmt:hFmt(met),lab:met==='rs'?fLab:fN,parc:pI,w:900,h:306,foot:histPct(series)});
+  const vw=ST.histView==='graf'?'graf':'num';
+  h+='<div class="bar" style="margin:12px 0 6px">'+seg('histView',[['num','Ver números'],['graf','Ver gráficos por categoria']],vw)+'</div>';
+  if(vw==='graf'){h+=histCats(rotas,anos,met,corAno,pI,mSel,parc);h+='<div class="note" style="margin-top:8px">Distribuidor anterior até '+mL(hm[hm.length-1])+' (planilha Gestão disty) · depois: Rota (Mtrix). '+(rotas.length>1?'AL + SE: soma das duas rotas. ':'')+'</div>';return h+'</div>';}
+  /* tabela mês a mês do ano atual × ano anterior */
+  const ano=anos[ia],ant=String(+ano-1);
+  const linhas=MES3.map((_,i)=>{const mm=String(i+1).padStart(2,'0'),m=ano+'-'+mm,m0=ant+'-'+mm;
+    const a=hValR(rotas,m,'rs'),b=hValR(rotas,m0,'rs');if(!a&&!b)return '';
+    const an=hValR(rotas,m,'n'),bn=hValR(rotas,m0,'n');
+    const dist=a?(a.f.includes('atual')?'<span class="pill ok">Rota</span>'+(m===ano+'-04'&&b&&a.v<b.v*0.3?' <span class="sub2">início</span>':''):'<span class="pill">'+rotas.map(r=>HIST_DIST[r]).join(' + ')+'</span>'):'—';
+    return '<tr'+(m===mSel?' class="hl"':'')+'><td class="l" data-l="Mês"><b>'+MES3[i]+'</b>'+(m===parc?' <span class="tag">parcial</span>':'')+'</td><td data-l="Distribuidor">'+dist+'</td>'
+     +'<td data-l="Sell-out '+ano+'">'+(a?fR(a.v):'—')+'</td><td data-l="'+ant+'">'+(b?fR(b.v):'—')+'</td><td data-l="Δ">'+hPct(a&&a.v,b&&b.v)+'</td>'
+     +'<td data-l="PDVs '+ano+'">'+(an?fN(an.v):'—')+'</td><td data-l="'+ant+'">'+(bn?fN(bn.v):'—')+'</td><td data-l="Δ">'+hPct(an&&an.v,bn&&bn.v)+'</td>'
+     +'</tr>';}).join('');
+  /* acumulados: ano até o último mês com dado e período da nova distribuição */
+  const mesesAno=MES3.map((_,i)=>ano+'-'+String(i+1).padStart(2,'0')).filter(m=>hValR(rotas,m,'rs'));
+  const novos=mesesAno.filter(m=>rotas.some(r=>{const a=aggOf(r,m);return a&&a.tot;}));
+  const acum=(ms,met2)=>{let s=0,t=0,ok=0;ms.forEach(m=>{const a=hValR(rotas,m,met2),b=hValR(rotas,(+m.slice(0,4)-1)+m.slice(4),met2);if(a&&b){s+=a.v;t+=b.v;ok++;}});return ok?[s,t]:null;};
+  const lAc=(rot,ms)=>{if(!ms.length)return '';const r=acum(ms,'rs'),n=acum(ms,'n');if(!r)return '';const k=ms.length;
+    return '<tr class="tot"><td class="l" colspan="2"><b>'+rot+'</b><div class="sub2">'+mL(ms[0])+' a '+mL(ms[k-1])+(ms.includes(parc)?' (último parcial)':'')+'</div></td><td><b>'+fR(r[0])+'</b></td><td>'+fR(r[1])+'</td><td>'+hPct(r[0],r[1])+'</td>'
+     +'<td>'+(n?fN(Math.round(n[0]/k)):'—')+'<div class="sub2">média/mês</div></td><td>'+(n?fN(Math.round(n[1]/k)):'—')+'</td><td>'+(n?hPct(n[0],n[1]):'')+'</td></tr>';};
+  h+='<div class="tw"><table class="t hist-t"><thead><tr><th class="l">'+ano+'</th><th>Distribuidor</th><th>Sell-out '+ano+'</th><th>'+ant+'</th><th>Δ ano</th><th>PDVs '+ano+'</th><th>'+ant+'</th><th>Δ ano</th></tr></thead><tbody>'
+   +linhas+lAc('Ano até agora',mesesAno)+(novos.length&&novos.length<mesesAno.length?lAc('Nova distribuição (Rota)',novos):'')+'</tbody></table></div>';
+  /* categorias no mês selecionado × mesmo mês do ano anterior */
+  const mc=mSel&&hValR(rotas,mSel,'rs')?mSel:mesesAno[mesesAno.length-1],m0=(+mc.slice(0,4)-1)+mc.slice(4);
+  const cats=CAT_ORD.filter(k=>k!=='OUTROS'&&[mc,m0].some(m=>{const x=hValR(rotas,m,'rs',k);return x&&x.v;}));
+  h+='<h4 class="hist-h">Por categoria · '+mL(mc)+(mc===parc?' (parcial)':'')+' × '+mL(m0)+'</h4><div class="tw"><table class="t hist-t"><thead><tr><th class="l">Categoria</th><th>Sell-out '+mL(mc)+'</th><th>'+mL(m0)+'</th><th>Δ ano</th><th>PDVs '+mL(mc)+'</th><th>'+mL(m0)+'</th><th>Δ ano</th></tr></thead><tbody>'
+   +cats.map(k=>{const a=hValR(rotas,mc,'rs',k),b=hValR(rotas,m0,'rs',k),an=hValR(rotas,mc,'n',k),bn=hValR(rotas,m0,'n',k);
+     const fraco=(k==='GRAOS'||k==='ACUCAR'||k==='ADOCANTE'||k==='MASSAS');
+     return '<tr'+(fraco?' class="muted"':'')+'><td class="l" data-l="Categoria">'+cDot(k)+hx(CATS[k].nome)+'</td><td data-l="'+mL(mc)+'">'+(a?fR(a.v):'—')+'</td><td data-l="'+mL(m0)+'">'+(b?fR(b.v):'—')+'</td><td data-l="Δ">'+hPct(a&&a.v,b&&b.v)+'</td>'
+      +'<td data-l="PDVs '+mL(mc)+'">'+(an?fN(an.v):'—')+'</td><td data-l="PDVs '+mL(m0)+'">'+(bn?fN(bn.v):'—')+'</td><td data-l="Δ">'+hPct(an&&an.v,bn&&bn.v)+'</td></tr>';}).join('')+'</tbody></table></div>';
+  h+='<div class="note" style="margin-top:8px">Distribuidor anterior: dados da planilha Gestão disty (sem família/produto). '+(rotas.length>1?'AL + SE: soma das duas rotas (PDVs somados). ':'')+'Mês parcial compara com o mês inteiro do ano anterior.</div>';
+  return h+'</div>';}
+/* números no gráfico: em cada mês, os dois anos mais recentes com dado (o maior em cima, o menor embaixo) */
+function histLabs(ser,todos){const n=ser.length,cor=['#7A869C','#0069B4','#B87400'];
+  ser.forEach((se,j)=>{se.labCor=cor[Math.max(0,3-(n-j))]||'#7A869C';se.labPri=n-1-j;
+    se.lab=i=>{if(se.vals[i]==null)return false;const ok=[];for(let k=n-1;k>=0&&ok.length<2;k--)if(ser[k].vals[i]!=null)ok.push(k);
+      const vs=ser.map(x=>x.vals[i]).filter(v=>v!=null),mx=Math.max(...vs),mn=Math.min(...vs),v=se.vals[i];
+      if(!todos&&!ok.includes(j))return false;return {p:v===mx?'up':v===mn?'down':'up',opt:!ok.includes(j)};};});
+  return ser;}
+function iInfo(t){return '<span class="ii" tabindex="0" role="button" aria-label="Como ler">i<span class="ii-t">'+t+'</span></span>';}
+let IIT=0;function iiShow(b){let t=document.getElementById('iiTip');if(!t){t=document.createElement('div');t.id='iiTip';document.body.appendChild(t);}
+  document.querySelectorAll('.ii.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');IIT=Date.now();t.innerHTML=b.querySelector('.ii-t').innerHTML;t.style.display='block';
+  const r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;let x=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12)),y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);t.style.left=x+'px';t.style.top=y+'px';}
+function iiHide(){const t=document.getElementById('iiTip');if(t)t.style.display='none';document.querySelectorAll('.ii.on').forEach(x=>x.classList.remove('on'));}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ii');if(b){if(b.classList.contains('on')){if(Date.now()-IIT>500&&e.pointerType!=='mouse')iiHide();}else iiShow(b);}else if(!(e.target.closest&&e.target.closest('#iiTip')))iiHide();});
+document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.ii');if(b&&!b.classList.contains('on'))iiShow(b);});
+document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('.ii');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))iiHide();});
+addEventListener('scroll',iiHide,true);
+function histPct(ser){const n=ser.length;return (i,sw)=>{const ok=[];for(let k=n-1;k>=0&&ok.length<2;k--)if(ser[k].vals[i]!=null)ok.push(k);
+  if(ok.length<2)return null;const a=ser[ok[0]].vals[i],b=ser[ok[1]].vals[i];if(!(b>0))return null;const p=(a-b)/b,ab=Math.abs(p)*100,cp=sw<56;
+  const t=ab>=1000?Math.round(a/b)+'×':(cp?(p>=0?'+':'−')+Math.round(ab):(p>=0?'▲ ':'▼ ')+NF1.format(ab))+'%';
+  return {t:HIDE?'•••':t,c:p>=0?'#1E8E3E':'#D93025',op:ok[0]===n-1?null:.55,cp};};}
+function histCats(rotas,anos,met,corAno,pI,mSel,parc){
+  const fm=met==='rs'?fLab:fN,ia=anos.length-1;
+  const cats=CAT_ORD.filter(k=>k!=='OUTROS'&&MES3.some((_,i)=>{const x=hValR(rotas,anos[ia]+'-'+String(i+1).padStart(2,'0'),'rs',k);return x&&x.v;}));
+  const mc=mSel||parc,m0=mc?(+mc.slice(0,4)-1)+mc.slice(4):null;
+  return '<div class="grid g2 hist-g">'+cats.map(k=>{
+    const ser=anos.map((a,j)=>({nome:a,cor:corAno(j),vals:MES3.map((_,i)=>{const x=hValR(rotas,a+'-'+String(i+1).padStart(2,'0'),met,k);return x?x.v:null;})}));
+    histLabs(ser);
+    const a=mc?hValR(rotas,mc,met,k):null,b=m0?hValR(rotas,m0,met,k):null;
+    const fraco=(k==='GRAOS'||k==='ACUCAR'||k==='ADOCANTE'||k==='MASSAS');
+    return '<div class="card hist-cc'+(fraco?' fraco':'')+'"><div class="hist-ct">'+cDot(k)+'<b>'+hx(CATS[k].nome)+'</b><span class="sp"></span>'+(a||b?'<span class="sub2">'+mL(mc)+': <b>'+(a?(met==='rs'?fRc(a.v):fN(a.v)):'—')+'</b> × '+mL(m0)+': '+(b?(met==='rs'?fRc(b.v):fN(b.v)):'—')+'</span> '+hPct(a&&a.v,b&&b.v):'')+'</div>'
+      +gLine(MES3,ser,{tl:MES3,fmt:met==='rs'?fRc:fN,lab:fm,parc:pI,w:460,h:226,foot:histPct(ser)})+'</div>';}).join('')+'</div>';}
+function histWire(v){onSeg('histView',x=>{ST.histView=x;lsSet('histView',x);render();});const b=v.querySelector('#histTg');if(b)b.onclick=()=>{ST.histOn=!ST.histOn;lsSet('histOn',ST.histOn);render();};
+  onSeg('histMet',x=>{ST.histMet=x;render();});}
+if(ST.histOn==null)ST.histOn=!!lsGet('histOn');if(!ST.histView)ST.histView=lsGet('histView')||'num';
+{const _vg0=vGeral;vGeral=function(v){_vg0(v);try{const rotas=ST.rota==='ambas'?['al','se']:[ST.rota];const hc=histCard(rotas,ST.mes);if(!hc)return;
+  const ref=v.querySelector('[data-sec="Categorias"]');if(ref)ref.insertAdjacentHTML('afterend',hc);else v.insertAdjacentHTML('beforeend',hc);histWire(v);}catch(e){console.error(e);}};}
+{const _vs0=vSellout;vSellout=function(v){_vs0(v);try{const hc=histCard([ST.soRota],ST.soMes);if(!hc)return;
+  const ref=v.querySelector('[data-sec="Faturamento por categoria"]');if(ref)ref.insertAdjacentHTML('beforebegin',hc);else v.insertAdjacentHTML('beforeend',hc);histWire(v);}catch(e){console.error(e);}};}
+/* importação na aba Atualizações */
+{const _va0=vAtualiza;vAtualiza=function(v){_va0(v);
+  const t=r=>{const x=HIST[r]||{};const ks=Object.keys(x).sort();return ks.length?mL(ks[0])+' a '+mL(ks[ks.length-1])+' · '+ks.length+' meses':'nenhum';};
+  v.insertAdjacentHTML('beforeend','<div class="card mb"><h3>'+ICON.hist+'&nbsp;Histórico do distribuidor anterior</h3><div class="csub">Planilha "Gestão disty" (aba One Page): sell-out R$, caixas, cobertura e categorias por mês. Substitui os meses que vierem no arquivo.</div>'
+   +'<div class="grid g2" style="margin-top:10px"><label class="up"><b>Mafrios · Rota AL</b><span class="csub" style="margin:0">'+t('al')+'</span><input type="file" id="upHistAL" accept=".xlsx,.xls"><span class="msg" id="upHistALMsg"></span></label>'
+   +'<label class="up"><b>Açaí · Rota SE</b><span class="csub" style="margin:0">'+t('se')+'</span><input type="file" id="upHistSE" accept=".xlsx,.xls"><span class="msg" id="upHistSEMsg"></span></label></div></div>');
+  ['al','se'].forEach(r=>{const id='upHist'+r.toUpperCase(),el=document.getElementById(id);el.onchange=async e=>{const f=e.target.files[0];if(!f)return;const ms=document.getElementById(id+'Msg');ms.textContent='Lendo…';
+    try{const abas=await arquivoAOA(f);let res=null,err=null;for(const a of abas){try{res=lerGestaoDisty(a);break;}catch(x){err=x;}}if(!res)throw err||new Error('arquivo sem a aba One Page');
+      HIST[r]=Object.assign({},HIST[r]||{},res);lsSet('hist',HIST);const ks=Object.keys(res).sort();ms.innerHTML='✔ '+HIST_DIST[r]+': '+mL(ks[0])+' a '+mL(ks[ks.length-1])+' ('+ks.length+' meses)';setTimeout(render,900);}
+    catch(x){ms.innerHTML='<span style="color:#c0262d">✗ '+hx(x.message||String(x))+'</span>';}e.target.value='';};});};}
 /* ============================== ESTOQUE ============================== */
 const ST_PILL={'Ruptura':'bad','Colocar pedido':'warn','Excesso':'bad','Analisar giro':'muted','Sem giro':'warn','Unidade suspeita':'warn','Ok':'ok','Inativo':'muted'};
 /* ---------- em trânsito (faturado após o estoque) e carteira, por SKU e rota ---------- */
