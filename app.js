@@ -1262,13 +1262,33 @@ function ritmoMini(atual,R,F){if(!R)return '';F=F||fRc;const k=NOCMP;NOCMP=false
 function cmpTxt(atual,ant,m,mini,F){F=F||fRc;const pm=prevM(m);if(!(ant>0))return '';const k=NOCMP;NOCMP=false;const b=badge(dPct(atual,ant));NOCMP=k;
   return mini?'<div class="ritmo sm"><span>'+mL(m).split('/')[0]+': <b>'+(HIDE?'•••':F(atual))+'</b> vs '+mL(pm).split('/')[0]+': <b>'+(HIDE?'•••':F(ant))+'</b></span>'+b+'</div>'
    :'<div class="ritmo"><span>'+mL(m)+': <b>'+(HIDE?'•••':F(atual))+'</b></span><span>'+mL(pm)+' (mês fechado): <b>'+(HIDE?'•••':F(ant))+'</b></span>'+b+' <span class="csub" style="margin:0">vs mês anterior</span></div>';}
+/* posiciona os números dos gráficos de linha sem sobrepor: tenta acima/abaixo (e mais longe, e deslocado para os lados), evita outros números, pontos e linhas */
+function gLineLabs(LB,SG,g){const fs=g.fs,hh=fs+1,top=2,bot=g.mt+g.ih-2,placed=[];let out='';
+  const pts=SG.flat(),segs=[];SG.forEach(a=>{for(let k=1;k<a.length;k++)segs.push([a[k-1],a[k]]);});
+  const ovl=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  const segHit=(r,a,b)=>{let c=0;for(let t=0;t<=1.0001;t+=0.1){const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;if(x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])c++;}return c;};
+  LB.sort((a,b)=>(a.opt-b.opt)||(a.pri-b.pri));
+  LB.forEach(L=>{const w=L.txt.length*fs*0.6+3,up=[L.py-8,L.py-8-hh,L.py-8-2*hh],dn=[L.py+fs+6,L.py+fs+6+hh,L.py+fs+6+2*hh];
+    const ys=L.pref==='down'?[dn[0],up[0],dn[1],up[1],dn[2],up[2]]:[up[0],dn[0],up[1],dn[1],up[2],dn[2]];
+    let best=null;(L.opt?ys.slice(0,2):ys).forEach((by,k)=>(L.opt?[0]:[0,-.45,.45]).forEach((dx,m)=>{let x=L.x+dx*w;x=Math.max(w/2+1,Math.min(g.W-w/2-1,x));
+      const r=[x-w/2,by-fs*0.82,x+w/2,by+fs*0.22];if(r[1]<top||r[3]>bot+fs*0.3)return;
+      let sc=k*10+m*5;placed.forEach(q=>{sc+=ovl(r,q)*40;});
+      pts.forEach(p=>{sc+=ovl(r,[p[0]-5,p[1]-5,p[0]+5,p[1]+5])*(p[0]===L.x&&p[1]===L.py?40:6);});
+      segs.forEach(sg=>{sc+=segHit(r,sg[0],sg[1])*3;});
+      if(!best||sc<best.sc)best={sc,x,by,r};}));
+    if(!best){const by=L.pref==='down'&&L.py+fs+6<=bot?L.py+fs+6:L.py-8;best={x:L.x,by,r:[L.x-w/2,by-fs*.82,L.x+w/2,by+fs*.22],sc:0};}
+    if(L.opt&&(placed.some(q=>ovl(best.r,q)>2)||pts.some(p=>!(p[0]===L.x&&p[1]===L.py)&&ovl(best.r,[p[0]-4,p[1]-4,p[0]+4,p[1]+4])>1)))return;
+    placed.push(best.r);
+    out+='<text class="vl'+(L.cls?' '+L.cls:'')+'" x="'+best.x.toFixed(1)+'" y="'+best.by.toFixed(1)+'" text-anchor="middle"'+(L.cor?' style="fill:'+tc(L.cor)+'"':'')+'>'+L.txt+'</text>';});
+  return out;}
 function gLine(labels,series,o){const _A=[labels,series,o||{}];series=series.map(x=>Object.assign({},x,{cor:tc(x.cor)}));o=o||{};if(innerWidth<=760)labels=labels.map(l=>String(l).replace(/\/\d\d$/,''));const id=CH.length;CH.push({labels,series,fmt:o.fmt||fR,tl:o.tl||labels,ref:o.ref,re:(w,h)=>gLine(_A[0],_A[1],Object.assign({},_A[2],{w,h,big:1}))});
-  const W=innerWidth<=760&&!o.big?Math.min(o.w||560,Math.max(320,innerWidth-36)):(o.w||560),H=o.h||220,ml=o.ml||10,mr=o.mr||10,mt=22,mb=24,iw=W-ml-mr,ih=H-mt-mb,n=labels.length;
+  const W=innerWidth<=760&&!o.big?Math.min(o.w||560,Math.max(320,innerWidth-36)):(o.w||560),H=o.h||220,ml=o.ml||10,mr=o.mr||10,mt=22,mb=o.foot?40:24,iw=W-ml-mr,ih=H-mt-mb,n=labels.length;
   const all=series.flatMap(s=>s.vals.filter(v=>v!=null));const max=Math.max(1,...all),min0=0;
   const x=i=>ml+(n<=1?iw/2:iw*(i+.5)/n),y=v=>mt+ih-((v-min0)/(max-min0))*ih*0.92;
   let s='<svg viewBox="0 0 '+W+' '+H+'">';
   s+='<line class="gl" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+(mt+ih)+'" y2="'+(mt+ih)+'"/>';
   if(o.sel!=null&&o.sel>=0)s+='<rect x="'+(x(o.sel)-iw/n/2+3)+'" y="'+(mt-4)+'" width="'+(iw/n-6)+'" height="'+(ih+mb)+'" rx="8" fill="'+tc('#EAF1FB')+'" opacity=".8"/>';
+  const LB=[],SG=[];
   series.forEach((se,j)=>{const pts=se.vals.map((v,i)=>v==null?null:[x(i),y(v),v,i]).filter(Boolean);if(!pts.length)return;
     const ult=o.parc!=null&&o.parc>=0?o.parc:-1;
     if(series.length===1){const ar='M'+pts[0][0]+','+(mt+ih)+pts.map(p=>' L'+p[0]+','+p[1]).join('')+' L'+pts[pts.length-1][0]+','+(mt+ih)+'Z';s+='<path d="'+ar+'" fill="'+se.cor+'" fill-opacity=".08"/>';}
@@ -1276,11 +1296,14 @@ function gLine(labels,series,o){const _A=[labels,series,o||{}];series=series.map
     s+='<path d="'+seg(ult>=0?pts.filter(p=>p[3]<ult):pts)+'" fill="none" stroke="'+se.cor+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
     if(ult>=0){const a=pts.find(p=>p[3]===ult-1),b=pts.find(p=>p[3]===ult);if(a&&b)s+='<path d="M'+a[0]+','+a[1]+' L'+b[0]+','+b[1]+'" fill="none" stroke="'+se.cor+'" stroke-width="2" stroke-dasharray="4 4"/>';}
     pts.forEach(p=>{const parc=p[3]===ult;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="'+(parc?tc('#fff'):se.cor)+'" stroke="'+se.cor+'" stroke-width="2"/>';
-      let lp=se.lab!=null?(typeof se.lab==='function'?se.lab(p[3]):se.lab):(o.labels!==false?'up':false);if(lp==='down'&&p[1]+17>mt+ih-2)lp='up';if(lp)s+='<text class="vl'+(se.labCls?' '+se.labCls:'')+'" x="'+p[0]+'" y="'+(lp==='down'?p[1]+17:p[1]-9)+'" text-anchor="middle"'+(se.labCor?' style="fill:'+tc(se.labCor)+'"':'')+'>'+(HIDE?'•••':(o.lab||fLab)(p[2]))+'</text>';});});
+      let lp=se.lab!=null?(typeof se.lab==='function'?se.lab(p[3]):se.lab):(o.labels!==false?'up':false);let opt=false;if(lp&&typeof lp==='object'){opt=!!lp.opt;lp=lp.p;}
+      if(lp)LB.push({x:p[0],py:p[1],j,pref:lp,opt,pri:se.labPri!=null?se.labPri:j,txt:HIDE?'•••':(o.lab||fLab)(p[2]),cls:se.labCls,cor:se.labCor});});
+    SG.push(pts);});
+  s+=gLineLabs(LB,SG,{W,mt,ih,fs:o.big&&innerWidth>760?12.5:(innerWidth<=760?9.5:10)});
   if(o.ref&&o.ref.i>=0){const rx=x(o.ref.i),ry=y(o.ref.v),hw=Math.min(iw/n/2-4,o.big?40:14),rc=tc('#D9480F');
     s+='<line x1="'+(rx-hw)+'" x2="'+(rx+hw)+'" y1="'+ry+'" y2="'+ry+'" stroke="'+rc+'" stroke-width="2" stroke-dasharray="5 3"/><path d="M'+rx+','+(ry-5)+' l5,5 l-5,5 l-5,-5z" fill="'+rc+'"/>';
     if(!o.ref.nolab||o.big)s+='<text class="vl" x="'+(rx-hw-4)+'" y="'+(ry+(o.big?-6:4))+'" text-anchor="end" style="fill:'+rc+'">'+(HIDE?'•••':fLab(o.ref.v))+'</text>';}
-  labels.forEach((l,i)=>{s+='<text class="ax" x="'+x(i)+'" y="'+(H-7)+'" text-anchor="middle">'+hx(l)+'</text><rect class="hit" data-ch="'+id+'" data-i="'+i+'" x="'+(x(i)-iw/n/2)+'" y="'+mt+'" width="'+(iw/n)+'" height="'+ih+'"/>';});
+  labels.forEach((l,i)=>{const ft=o.foot?o.foot(i,iw/n):null;if(ft)s+='<text class="vp'+(ft.cp?' cp':'')+'" x="'+x(i)+'" y="'+(H-5)+'" text-anchor="middle" style="fill:'+tc(ft.c)+'"'+(ft.op?' opacity="'+ft.op+'"':'')+'>'+ft.t+'</text>';s+='<text class="ax" x="'+x(i)+'" y="'+(H-(o.foot?22:7))+'" text-anchor="middle">'+hx(l)+'</text><rect class="hit" data-ch="'+id+'" data-i="'+i+'" x="'+(x(i)-iw/n/2)+'" y="'+mt+'" width="'+(iw/n)+'" height="'+ih+'"/>';});
   s+='</svg>';
   const leg=series.length>1?'<div class="legend">'+series.map(se=>'<span><i class="dot" style="background:'+se.cor+'"></i>'+hx(se.nome)+'</span>').join('')+'</div>':'';
   return leg+'<div class="chart">'+s+'</div>';}
@@ -2764,9 +2787,9 @@ function histCard(rotas,mSel){
   const labPos=(i,cur)=>{const c=series[anos.length-1].vals[i],p=anos.length>1?series[anos.length-2].vals[i]:null;const cima=c==null||p==null||c>=p;return cur?(cima?'up':'down'):(cima?'down':'up');};
   const ia=anos.length-1,pI=parc&&parc.slice(0,4)===anos[ia]?+parc.slice(5,7)-1:-1;
   h+='<div class="bar" style="margin:4px 0 6px">'+seg('histMet',[['rs','Sell-out R$'],['n','Cobertura (PDVs)']],met)+'</div>';
-  h+='<div class="csub">Até '+mL(hm[hm.length-1])+': '+nomes+' · depois: Rota (Mtrix). '+(pI>=0?mL(parc)+' parcial (ponto vazado).':'')+'</div>';
-  h+=gLine(MES3,histLabs(series),{tl:MES3,fmt:hFmt(met),lab:met==='rs'?fLab:fN,parc:pI,w:900,h:290});
-  h+='<div class="csub" style="margin-top:-4px">Números: em cada mês, os dois anos mais recentes com dado ('+anos[anos.length-1]+' em laranja, '+(anos[anos.length-2]||'')+' em azul'+(anos.length>2?', '+anos[0]+' em cinza nos meses sem '+anos[anos.length-1]:'')+'). Passe o mouse ou toque no mês para ver todos.</div>';
+  const iTxt='Números: em cada mês, os dois anos mais recentes com dado ('+anos[anos.length-1]+' em laranja, '+(anos[anos.length-2]||'')+' em azul'+(anos.length>2?', '+anos[0]+' em cinza nos meses sem '+anos[anos.length-1]:'')+').<br><br>Embaixo de cada mês: % de crescimento do ano mais recente sobre o anterior'+(anos.length>2?' (mais claro onde ainda não há '+anos[anos.length-1]+': '+anos[anos.length-2]+' × '+anos[anos.length-3]+')':'')+'. Acima de 1.000% aparece em vezes (ex.: 45× = 45 vezes o ano anterior).<br><br>Passe o mouse ou toque no mês para ver todos os anos.';
+  h+='<div class="csub">Até '+mL(hm[hm.length-1])+': '+nomes+' · depois: Rota (Mtrix). '+(pI>=0?mL(parc)+' parcial (ponto vazado). ':'')+iInfo(iTxt)+'</div>';
+  h+=gLine(MES3,histLabs(series,1),{tl:MES3,fmt:hFmt(met),lab:met==='rs'?fLab:fN,parc:pI,w:900,h:306,foot:histPct(series)});
   const vw=ST.histView==='graf'?'graf':'num';
   h+='<div class="bar" style="margin:12px 0 6px">'+seg('histView',[['num','Ver números'],['graf','Ver gráficos por categoria']],vw)+'</div>';
   if(vw==='graf'){h+=histCats(rotas,anos,met,corAno,pI,mSel,parc);h+='<div class="note" style="margin-top:8px">Distribuidor anterior até '+mL(hm[hm.length-1])+' (planilha Gestão disty) · depois: Rota (Mtrix). '+(rotas.length>1?'AL + SE: soma das duas rotas. ':'')+'</div>';return h+'</div>';}
@@ -2800,11 +2823,25 @@ function histCard(rotas,mSel){
   h+='<div class="note" style="margin-top:8px">Distribuidor anterior: dados da planilha Gestão disty (sem família/produto). '+(rotas.length>1?'AL + SE: soma das duas rotas (PDVs somados). ':'')+'Mês parcial compara com o mês inteiro do ano anterior.</div>';
   return h+'</div>';}
 /* números no gráfico: em cada mês, os dois anos mais recentes com dado (o maior em cima, o menor embaixo) */
-function histLabs(ser){const n=ser.length,cor=['#7A869C','#0069B4','#B87400'];
-  ser.forEach((se,j)=>{se.labCor=cor[Math.max(0,3-(n-j))]||'#7A869C';
-    se.lab=i=>{const ok=[];for(let k=n-1;k>=0&&ok.length<2;k--)if(ser[k].vals[i]!=null)ok.push(k);if(!ok.includes(j))return false;
-      if(ok.length<2)return 'up';const o=ok[0]===j?ok[1]:ok[0];return ser[j].vals[i]>=ser[o].vals[i]?'up':'down';};});
+function histLabs(ser,todos){const n=ser.length,cor=['#7A869C','#0069B4','#B87400'];
+  ser.forEach((se,j)=>{se.labCor=cor[Math.max(0,3-(n-j))]||'#7A869C';se.labPri=n-1-j;
+    se.lab=i=>{if(se.vals[i]==null)return false;const ok=[];for(let k=n-1;k>=0&&ok.length<2;k--)if(ser[k].vals[i]!=null)ok.push(k);
+      const vs=ser.map(x=>x.vals[i]).filter(v=>v!=null),mx=Math.max(...vs),mn=Math.min(...vs),v=se.vals[i];
+      if(!todos&&!ok.includes(j))return false;return {p:v===mx?'up':v===mn?'down':'up',opt:!ok.includes(j)};};});
   return ser;}
+function iInfo(t){return '<span class="ii" tabindex="0" role="button" aria-label="Como ler">i<span class="ii-t">'+t+'</span></span>';}
+let IIT=0;function iiShow(b){let t=document.getElementById('iiTip');if(!t){t=document.createElement('div');t.id='iiTip';document.body.appendChild(t);}
+  document.querySelectorAll('.ii.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');IIT=Date.now();t.innerHTML=b.querySelector('.ii-t').innerHTML;t.style.display='block';
+  const r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;let x=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12)),y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);t.style.left=x+'px';t.style.top=y+'px';}
+function iiHide(){const t=document.getElementById('iiTip');if(t)t.style.display='none';document.querySelectorAll('.ii.on').forEach(x=>x.classList.remove('on'));}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ii');if(b){if(b.classList.contains('on')){if(Date.now()-IIT>500&&e.pointerType!=='mouse')iiHide();}else iiShow(b);}else if(!(e.target.closest&&e.target.closest('#iiTip')))iiHide();});
+document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.ii');if(b&&!b.classList.contains('on'))iiShow(b);});
+document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('.ii');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))iiHide();});
+addEventListener('scroll',iiHide,true);
+function histPct(ser){const n=ser.length;return (i,sw)=>{const ok=[];for(let k=n-1;k>=0&&ok.length<2;k--)if(ser[k].vals[i]!=null)ok.push(k);
+  if(ok.length<2)return null;const a=ser[ok[0]].vals[i],b=ser[ok[1]].vals[i];if(!(b>0))return null;const p=(a-b)/b,ab=Math.abs(p)*100,cp=sw<56;
+  const t=ab>=1000?Math.round(a/b)+'×':(cp?(p>=0?'+':'−')+Math.round(ab):(p>=0?'▲ ':'▼ ')+NF1.format(ab))+'%';
+  return {t:HIDE?'•••':t,c:p>=0?'#1E8E3E':'#D93025',op:ok[0]===n-1?null:.55,cp};};}
 function histCats(rotas,anos,met,corAno,pI,mSel,parc){
   const fm=met==='rs'?fLab:fN,ia=anos.length-1;
   const cats=CAT_ORD.filter(k=>k!=='OUTROS'&&MES3.some((_,i)=>{const x=hValR(rotas,anos[ia]+'-'+String(i+1).padStart(2,'0'),'rs',k);return x&&x.v;}));
@@ -2815,7 +2852,7 @@ function histCats(rotas,anos,met,corAno,pI,mSel,parc){
     const a=mc?hValR(rotas,mc,met,k):null,b=m0?hValR(rotas,m0,met,k):null;
     const fraco=(k==='GRAOS'||k==='ACUCAR'||k==='ADOCANTE'||k==='MASSAS');
     return '<div class="card hist-cc'+(fraco?' fraco':'')+'"><div class="hist-ct">'+cDot(k)+'<b>'+hx(CATS[k].nome)+'</b><span class="sp"></span>'+(a||b?'<span class="sub2">'+mL(mc)+': <b>'+(a?(met==='rs'?fRc(a.v):fN(a.v)):'—')+'</b> × '+mL(m0)+': '+(b?(met==='rs'?fRc(b.v):fN(b.v)):'—')+'</span> '+hPct(a&&a.v,b&&b.v):'')+'</div>'
-      +gLine(MES3,ser,{tl:MES3,fmt:met==='rs'?fRc:fN,lab:fm,parc:pI,w:460,h:210})+'</div>';}).join('')+'</div>';}
+      +gLine(MES3,ser,{tl:MES3,fmt:met==='rs'?fRc:fN,lab:fm,parc:pI,w:460,h:226,foot:histPct(ser)})+'</div>';}).join('')+'</div>';}
 function histWire(v){onSeg('histView',x=>{ST.histView=x;lsSet('histView',x);render();});const b=v.querySelector('#histTg');if(b)b.onclick=()=>{ST.histOn=!ST.histOn;lsSet('histOn',ST.histOn);render();};
   onSeg('histMet',x=>{ST.histMet=x;render();});}
 if(ST.histOn==null)ST.histOn=!!lsGet('histOn');if(!ST.histView)ST.histView=lsGet('histView')||'num';
